@@ -35,7 +35,6 @@ Aus einem verwilderten Grundstück wird Saison für Saison dein individueller Tr
 ├── PROMPT_WIRTSCHAFT.md    Optionaler Erweiterungsprompt Wirtschaftssystem
 ├── PROMPT_SOUND.md         Optionaler Erweiterungsprompt Sound & Töne
 ├── PROMPT_NACHBARSCHAFT.md  Optionaler Erweiterungsprompt Nachbarschaft, Café & Events
-├── PROMPT_SCHULMODUS.md    Optionaler Erweiterungsprompt Schulmodus
 ├── PROMPT_GRAFIK.md        Optionaler Erweiterungsprompt Gartengrafik-Upgrade
 ├── README.md
 └── game/
@@ -79,5 +78,4 @@ Die Entwicklung erfolgt über KI-Prompts:
 | 💰 [`PROMPT_WIRTSCHAFT.md`](PROMPT_WIRTSCHAFT.md) | Optionale Erweiterung: Wochenmarkt, Verarbeitung, Gartenbesuche, Kosten, Finanzübersicht (Abschnitte einzeln umsetzbar) |
 | 🔊 [`PROMPT_SOUND.md`](PROMPT_SOUND.md) | Optionale Erweiterung: UI-Töne, Garten- und Umgebungsgeräusche, Musik, Stimm-Laute von Flora & Rosa (prozedural, ohne Audiodateien lauffähig) |
 | 🏘️ [`PROMPT_NACHBARSCHAFT.md`](PROMPT_NACHBARSCHAFT.md) | Optionale Erweiterung in einer Ausbaustufe: 5 Nachbarn mit Herzen & Pinnwand, Gartencafé, 4 Jahreszeiten-Events (setzt Wirtschaft voraus) |
-| 🏫 [`PROMPT_SCHULMODUS.md`](PROMPT_SCHULMODUS.md) | Optionale Erweiterung: Schulmodus mit Lehrkraft-Bereich, Klassencodes (DSGVO-konform, nur Spitznamen), Unterrichts-Aufträgen, Lernmodus, Beamer-Ansicht und Export |
 | 🎨 [`PROMPT_GRAFIK.md`](PROMPT_GRAFIK.md) | Optionale Erweiterung: Gartengrafik-Upgrade nur für die 3D-Gartenszene (CC0-Modelle, Shader-Gras, Licht, Wasser, Post-Processing, Grafikstufen) – Menüs und UI bleiben unverändert |
