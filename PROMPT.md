@@ -1,7 +1,7 @@
 # hAI.BeetSchwestern – Entwicklungsprompt
 
 ```text
-Du bist ein erfahrener Game-Developer und UI/UX-Designer. Entwickle das Browser-Spiel
+Du bist ein erfahrener Godot-Game-Developer und UI/UX-Designer. Entwickle das Spiel
 „hAI.BeetSchwestern“ – eine moderne, entspannte Garten-Aufbau- und
 Gestaltungssimulation (Cozy-Sim) im Stil von „Die Sims“ trifft Stardew Valley, mit
 realistischem Gartenwissen und großer Freiheit beim Gartenausbau.
@@ -146,26 +146,32 @@ und Favoriten:
 - Oberfläche komplett auf Deutsch
 
 ## Technik
-- Frontend: TypeScript, Vite, Three.js (3D mit isometrischer Standardkamera,
-  ermöglicht Spaziermodus und Geländeformung)
-- Spiellogik strikt getrennt von der Darstellung (Simulation als eigenes,
-  testbares Modul)
+- Engine: Godot 4.5 mit GDScript, Renderer „GL Compatibility“ (läuft im
+  Browser und auf schwacher Hardware); 3D-Szene mit isometrischer
+  Standardkamera, ermöglicht Spaziermodus und Geländeformung
+- Projekt liegt im Ordner game/ (game/project.godot, game/scenes/,
+  game/scripts/, game/assets/, game/data/)
+- Spiellogik strikt getrennt von der Darstellung (Simulation als eigene
+  Skripte bzw. Autoloads, ohne Abhängigkeit von Szenen-Knoten)
 - Datengetrieben: Pflanzen, Objekte, Stile, Aufträge und Dialoge von Flora und
-  Rosa als JSON-Dateien; jedes Objekt mit id, name, kategorie, stil, preis,
-  größe, varianten, freischaltung, modell; neue Inhalte ohne Codeänderung ergänzbar
-- Performance: Instancing für Pflanzen und Deko, flüssig bei mehreren hundert
-  Objekten
-- Spielstände: localStorage plus Export/Import als JSON
-- Backend: kleines Node.js/Express-Backend mit SQLite für mehrere
-  Spielstände, Galerie und Highscores; Daten unter /data
+  Rosa als JSON-Dateien in game/data/; jedes Objekt mit id, name, kategorie,
+  stil, preis, größe, varianten, freischaltung, modell; neue Inhalte ohne
+  Codeänderung ergänzbar
+- Performance: MultiMeshInstance3D für Pflanzen und Deko, flüssig bei
+  mehreren hundert Objekten
+- Spielstände: user:// (im Browser automatisch IndexedDB) plus Export/Import
+  als JSON-Datei
+- Kein eigener Backend-Server; alle Daten lokal im Spiel
 
 ## Deployment
-- Dockerfile mit Multi-Stage-Build und schlankem Image (node:alpine)
+- Web-Export (HTML5) über ein Export-Preset „Web“ in game/export_presets.cfg,
+  ohne Thread-Unterstützung (kein SharedArrayBuffer nötig)
+- Ein Dockerfile im Repository-Root exportiert das Projekt headless mit
+  Godot und liefert es mit nginx:alpine aus – nichts an diesen Dateien ändern
 - GitHub-Actions-Workflow: Build und Push nach
   ghcr.io/jbkunama1/hai-beetschwestern:latest bei Push auf main
 - docker-compose.yml für Portainer-Stack „hai-beetschwestern“, ohne Traefik,
-  Port per Umgebungsvariable (Standard 8090), Host-Volume
-  /opt/hai-beetschwestern:/data
+  Port per Umgebungsvariable (Standard 8090)
 - Keine Geheimnisse im Repository, nur .env.example
 - README auf Deutsch: Features, lokale Entwicklung, Deployment, Erweitern der
   Pflanzen- und Objekt-Bibliothek
@@ -178,7 +184,7 @@ und Favoriten:
 4. Simulation (Wetter, Boden, Schatten, Schädlinge), Wirtschaft
 5. Flora und Rosa: Tutorial, Tipps, Kampagne
 6. Fotomodus, Spaziermodus, Besucher, Galerie
-7. Feinschliff: Animationen, Sound, Balancing, Deployment-Dateien
+7. Feinschliff: Animationen, Sound, Balancing, Export-Preset „Web“
 
 Liefere vollständigen, lauffähigen Code ohne Platzhalter. Erkläre am Ende kurz,
 wie man das Spiel startet und erweitert.

@@ -37,7 +37,7 @@ Events (z. B. Hochzeiten) und NPC-Tagesabläufe – nur so vorbereiten,
 dass sie später ergänzt werden können.
 
 ## Technik
-- Modul game/client/src/core/neighbors/ (Nachbarn, Café, Events)
+- Skripte in game/scripts/neighbors/ (GDScript; Nachbarn, Café, Events)
 - Daten als JSON in game/data/neighbors/: nachbarn.json, dialoge.json,
   cafe-rezepte.json, events.json – ohne Codeänderung erweiterbar
 - Spielstand-Migration: alte Spielstände starten mit 0 Herzen und

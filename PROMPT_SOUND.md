@@ -8,9 +8,10 @@ Audio-System. Bestehende Funktionen, Daten und Spielstände bleiben unverändert
 
 ## Grundprinzip
 - Alle Töne funktionieren sofort ohne externe Audiodateien: UI-Sounds,
-  Effekte und Musik werden prozedural im Browser erzeugt (Tone.js / Web Audio API)
+  Effekte und Musik werden prozedural in Godot erzeugt (AudioStreamGenerator,
+  Synthese per GDScript)
 - Optional können echte Audiodateien (CC0-Lizenz, z. B. von Kenney.nl,
-  Freesound, Pixabay) in game/client/public/assets/audio/ abgelegt werden;
+  Freesound, Pixabay) in game/assets/audio/ (OGG/WAV) abgelegt werden;
   sind sie vorhanden, ersetzen sie automatisch den prozeduralen Klang
 - Zuordnung in game/data/audio.json (id, datei, fallback, lautstärke,
   variationen, kategorie); neue Sounds ohne Codeänderung ergänzbar
@@ -28,7 +29,7 @@ Audio-System. Bestehende Funktionen, Daten und Spielstände bleiben unverändert
 - Verarbeitung: Kochen, Saftpresse, Trocknen, Station fertig
 - Tiere: Hühner, Bienensummen am Bienenstock, Frösche am Teich
 - Wasser: Brunnen, Bachlauf, Wasserfall – lauter, je näher die Kamera ist
-  (räumlicher 3D-Sound über Three.js PositionalAudio)
+  (räumlicher 3D-Sound über AudioStreamPlayer3D)
 
 ## 3. Umgebung (Ambient)
 - Tageszeit: Vogelzwitschern am Morgen, Grillen am Abend, Eulen/Stille nachts
@@ -52,15 +53,15 @@ Audio-System. Bestehende Funktionen, Daten und Spielstände bleiben unverändert
 
 ## 6. Einstellungen
 - Getrennte Regler: Gesamt, Musik, Umgebung, Effekte, UI, Stimmen
-- Stumm-Taste (M), Lautstärke im localStorage gespeichert
+- Stumm-Taste (M), Lautstärke in user://settings.cfg gespeichert
 - Audio startet erst nach erster Nutzerinteraktion (Browser-Autoplay-Regel)
 - Option „Ruhemodus“ für Unterricht: nur leise UI-Töne
 - Ton wird pausiert, wenn der Browser-Tab nicht aktiv ist
 
 ## Technik
-- Audio-Manager als eigenes Modul in game/client/src/audio/
-  (Kanäle, Pooling, Crossfade, räumlicher Sound)
-- Bibliotheken: Tone.js (prozedural), Howler.js oder Web Audio API (Dateien)
+- Audio-Manager als Autoload in game/scripts/audio_manager.gd
+  (Audio-Busse je Kanal, Pooling, Crossfade, räumlicher Sound)
+- Godot-Audio-Busse: Master, Musik, Umgebung, Effekte, UI, Stimmen
 - Leichte Zufallsvariation bei Tonhöhe/Lautstärke, damit sich nichts
   wiederholt anhört
 - Performance: max. Anzahl gleichzeitiger Sounds begrenzen

@@ -1,10 +1,9 @@
 # 🌱 hAI.BeetSchwestern
 
 ![Status](https://img.shields.io/badge/Status-in%20Planung-orange)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Godot](https://img.shields.io/badge/Godot-4.5-478CBF?logo=godotengine&logoColor=white)
+![GDScript](https://img.shields.io/badge/GDScript-355570?logo=godotengine&logoColor=white)
+![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Teil von](https://img.shields.io/badge/hAI-SharkGames-blue)
 
@@ -34,39 +33,46 @@ Aus einem verwilderten Grundstück wird Saison für Saison dein individueller Tr
 ├── PROMPT.md               Hauptprompt für die KI-Umsetzung
 ├── PROMPT_WIRTSCHAFT.md    Optionaler Erweiterungsprompt Wirtschaftssystem
 ├── PROMPT_SOUND.md         Optionaler Erweiterungsprompt Sound & Töne
-├── PROMPT_NACHBARSCHAFT.md  Optionaler Erweiterungsprompt Nachbarschaft, Café & Events
+├── PROMPT_NACHBARSCHAFT.md Optionaler Erweiterungsprompt Nachbarschaft, Café & Events
 ├── PROMPT_GRAFIK.md        Optionaler Erweiterungsprompt Gartengrafik-Upgrade
 ├── README.md
-└── game/
-    ├── client/             Frontend (TypeScript, Vite, Three.js)
-    │   ├── src/
-    │   │   ├── core/       Simulation: Zeit, Wetter, Boden, Wachstum
-    │   │   ├── render/     Three.js-Szene, Kamera, Modelle
-    │   │   ├── ui/         Glassmorphism-Oberfläche, Menüs
-    │   │   └── companions/ Flora & Rosa: Tutorial, Tipps, Dialoge
-    │   └── public/assets/  Modelle, Texturen, Sounds
-    ├── server/             Node.js/Express + SQLite (Spielstände, Galerie, Highscores)
+├── Dockerfile              Godot-Web-Export (headless) + nginx
+├── docker-compose.yml      Portainer-Stack hai-beetschwestern
+├── .env.example            Umgebungsvariablen für Portainer
+├── deploy/nginx.conf       Webserver-Konfiguration
+├── .github/workflows/      GHCR-Build bei Push auf main
+└── game/                   Godot-4.5-Projekt
+    ├── project.godot       (kommt mit dem Spielcode)
+    ├── export_presets.cfg  Export-Preset „Web“
+    ├── scenes/             Szenen (.tscn)
+    ├── scripts/            GDScript (Simulation, Wirtschaft, Nachbarn, Audio …)
+    ├── assets/             Modelle, Texturen, Sounds, Schriften
     └── data/               JSON: Pflanzen, Objekte, Stile, Aufträge, Dialoge
 ```
 
-Spiellogik (`core/`) und Darstellung (`render/`, `ui/`) bleiben strikt getrennt. Neue Pflanzen und Objekte werden ohne Codeänderung über `game/data/` ergänzt.
+Spiellogik und Darstellung bleiben getrennt. Neue Pflanzen und Objekte werden ohne Codeänderung über `game/data/` ergänzt.
 
 ## 🛠️ Tech-Stack
 
 | Bereich | Technik |
 |---|---|
-| Frontend | TypeScript, Vite, Three.js |
-| Backend | Node.js, Express, SQLite |
-| Daten | JSON-Dateien (datengetrieben) |
+| Engine | Godot 4.5, GDScript, Renderer „GL Compatibility“ |
+| Daten | JSON-Dateien (datengetrieben), Spielstände in `user://` |
+| Auslieferung | HTML5-Web-Export über nginx:alpine |
 | Betrieb | Docker, GHCR, Portainer |
 
-## 🚀 Deployment (geplant)
+## 🚀 Deployment
 
-- 🐳 Image: `ghcr.io/jbkunama1/hai-beetschwestern:latest` (Build per GitHub Actions bei Push auf `main`)
-- 📦 Portainer-Stack `hai-beetschwestern`, ohne Traefik
-- 🔌 Port per Umgebungsvariable, Standard `8090`
-- 💾 Volume: `/opt/hai-beetschwestern:/data`
-- 🔐 Keine Geheimnisse im Repository, nur `.env.example`
+1. 🧩 Godot-Projekt nach `game/` legen (`game/project.godot` muss existieren)
+2. ⚙️ Push auf `main` → GitHub Actions exportiert das Spiel headless mit Godot 4.5.1 und pusht `ghcr.io/jbkunama1/hai-beetschwestern:latest`
+   (ohne `game/project.godot` wird der Build übersprungen)
+3. 📦 In Portainer einen Stack `hai-beetschwestern` aus `docker-compose.yml` anlegen, ohne Traefik
+4. 🔌 Umgebungsvariablen aus `.env.example` setzen: `PORT` (Standard `8090`), `IMAGE_TAG`, `TZ`
+5. 🌐 Aufruf: `http://<server>:8090`
+
+- 💾 Kein Volume nötig: Spielstände liegen im Browser (IndexedDB)
+- 🔐 Keine Geheimnisse im Repository
+- 🔁 Godot-Version anpassen: `docker build --build-arg GODOT_VERSION=4.5.1 .`
 
 ## 📝 Entwicklung
 

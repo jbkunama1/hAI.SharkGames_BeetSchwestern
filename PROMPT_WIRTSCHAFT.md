@@ -62,7 +62,7 @@ bringen Grundeinnahmen, ein schöner Garten lockt zahlende Besucher an.
 ## Technik
 - Rezepte, Marktpreise, Saisonfaktoren und Marktereignisse als JSON-Dateien
   in game/data/ (ohne Codeänderung erweiterbar)
-- Wirtschaftslogik als eigenes, testbares Modul in game/client/src/core/economy/
+- Wirtschaftslogik als eigenes, testbares Modul in game/scripts/economy/ (GDScript, Autoload EconomyManager)
 - Spielstand-Migration: alte Spielstände erhalten Startwerte für Ruf, Lager
   und Buchungen
 

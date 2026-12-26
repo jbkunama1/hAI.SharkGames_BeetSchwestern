@@ -4,7 +4,7 @@ Optionaler Zusatz zu [`PROMPT.md`](PROMPT.md). Betrifft **nur die animierte 3D-G
 
 ```text
 Überarbeite ausschließlich die Grafik der animierten 3D-Gartenszene des
-bestehenden Spiels „hAI.BeetSchwestern“ (Three.js). Die aktuelle Darstellung
+bestehenden Godot-Spiels „hAI.BeetSchwestern“ (Godot 4.5, GDScript). Die aktuelle Darstellung
 im Garten wirkt zu blockig und 8-Bit-artig, weil Objekte aus einfachen
 Würfeln bestehen. Ziel ist ein hochwertiger, weicher, moderner
 Stylized-Low-Poly-Look im Stil von Townscaper, Islanders und Tiny Glade.
@@ -13,28 +13,28 @@ Stylized-Low-Poly-Look im Stil von Townscaper, Islanders und Tiny Glade.
 - Benutzeroberfläche bleibt exakt wie sie ist: Menüs, Panels, Buttons,
   Icons, Schriften, Farben der UI, Glassmorphism-Stil, Layout, Startbildschirm,
   Dialogfenster und Darstellung von Flora und Rosa
-- Keine Änderungen an CSS/HTML der UI und an den Modulen in game/client/src/ui/
-  und game/client/src/companions/
+- Keine Änderungen an UI-Szenen, Control-Knoten, Themes und HUD-Skripten
+  (z. B. garden_hud, title_screen, Einstellungsdialoge)
 - Spiellogik, Daten, Bedienung, Tastenkürzel und Spielstände bleiben unverändert
-- Geändert wird nur, was im 3D-Canvas der Gartenszene gerendert wird
-  (game/client/src/render/)
+- Geändert wird nur, was in der 3D-Gartenszene gerendert wird
+  (garden_world und zugehörige 3D-Knoten, Materialien, Shader)
 
 ## 1. Echte 3D-Modelle statt Würfel
-- Lade Modelle im glTF/GLB-Format über GLTFLoader (mit Draco-/Meshopt-
-  Kompression) aus game/client/public/assets/models/
+- Importiere Modelle im glTF/GLB-Format über den Godot-Importer
+  aus game/assets/models/ (als PackedScene instanziieren)
 - Verwende freie CC0-Asset-Packs als Basis, z. B. Kenney „Nature Kit“,
   „Furniture Kit“, „Food Kit“, Quaternius „Ultimate Nature Pack“,
   „Stylized Nature MegaKit“, Poly Pizza (nur CC0)
 - Zuordnung Objekt-ID → Modell in game/data/models.json (datei, skalierung,
   rotation, varianten, lod); fehlt ein Modell, greift ein verbesserter
   prozeduraler Fallback (siehe 2.)
-- Lade-Manager mit Caching und Lazy Loading; Ladefortschritt über die
+- Laden per ResourceLoader.load_threaded_request mit Caching; Ladefortschritt über die
   bestehende Ladeanzeige ausgeben (keine neue UI gestalten)
 - Lizenzen aller Modelle in CREDITS.md dokumentieren
 
 ## 2. Prozedurale Modelle in hoher Qualität (Fallback)
 Wo keine Datei existiert, keine Würfel, sondern weiche Formen erzeugen:
-- Abgerundete Kanten (RoundedBoxGeometry), Lathe-Geometrie für Töpfe,
+- Abgerundete Formen per SurfaceTool/ArrayMesh, Rotationskörper für Töpfe,
   Vasen, Stämme; Kugel-Cluster mit Noise-Verformung für Baumkronen,
   Büsche und Hecken
 - Pflanzen aus mehreren Blatt-Ebenen (gekreuzte Planes mit Alpha-Textur),
@@ -48,26 +48,27 @@ Wo keine Datei existiert, keine Würfel, sondern weiche Formen erzeugen:
   dezentes Overlay einblenden
 - Texture-Splatting/Blending zwischen Rasen, Erde, Kies, Sand, Weg
   (weiche Übergänge, keine harten Kanten)
-- Gras als instanziertes Shader-Gras (zehntausende Halme via
-  InstancedMesh), das sich im Wind wiegt und bei Spielerbewegung zur
+- Gras als Shader-Gras (zehntausende Halme via
+  MultiMeshInstance3D), das sich im Wind wiegt und bei Spielerbewegung zur
   Seite biegt; Distanz-LOD
 - Wege und Beete mit leicht erhöhten, abgerundeten Rändern
 
 ## 4. Licht & Schatten
-- Physikalisch basiertes Rendering (MeshStandardMaterial) oder ein
-  einheitlicher Toon-/Stylized-Shader – konsequent für alle Objekte
-- Weiche Schatten (PCFSoftShadowMap), Cascaded Shadow Maps für große Gärten
-- HDRI-Umgebungslicht (z. B. Poly Haven, CC0) für natürliche Reflexionen
+- StandardMaterial3D (PBR) oder ein
+  einheitlicher Toon-/Stylized-ShaderMaterial – konsequent für alle Objekte
+- Weiche Schatten über DirectionalLight3D mit PSSM-Splits (soweit im
+  Compatibility-Renderer verfügbar)
+- WorldEnvironment mit Panorama-Himmel bzw. HDRI (z. B. Poly Haven, CC0)
 - Dynamische Sonne nach Tageszeit: warmes Morgen- und Abendlicht, blaue
-  Stunde, Nacht mit Mond; Himmel mit Sky-Shader und Wolken
+  Stunde, Nacht mit Mond; Himmel mit Sky-Shader (ProceduralSkyMaterial oder eigener Shader) und Wolken
 - Punktlichter für Lichterketten, Laternen, Fackeln (Anzahl begrenzen,
   ggf. Fake-Glow-Sprites)
 
 ## 5. Post-Processing
-- EffectComposer bzw. „postprocessing“-Bibliothek:
-  SSAO/N8AO (weiche Kontaktschatten), Bloom (Lichter, Wasser-Glitzern),
+- Über WorldEnvironment bzw. Fullscreen-Shader (Compatibility-tauglich):
+  Glow/Bloom (Lichter, Wasser-Glitzern), weiche Kontaktschatten per Fake-AO,
   Tilt-Shift/Depth of Field (Miniatur-Look), Farbkorrektur/LUT je Jahreszeit,
-  leichte Vignette, SMAA-Kantenglättung
+  leichte Vignette, MSAA/FXAA-Kantenglättung
 - Jeder Effekt einzeln abschaltbar
 
 ## 6. Animation & Leben
@@ -90,16 +91,17 @@ Wo keine Datei existiert, keine Würfel, sondern weiche Formen erzeugen:
 ## 8. Performance & Qualitätsstufen
 - Grafikstufen: Niedrig (Schulrechner/Tablet), Mittel, Hoch, Ultra –
   automatische Erkennung beim Start, manuell änderbar
-- InstancedMesh für alle wiederholten Objekte, LOD, Frustum Culling,
-  Texturatlas, KTX2-Texturen
+- MultiMeshInstance3D für alle wiederholten Objekte, Mesh-LOD, Sichtbarkeitsbereiche,
+  Texturatlas, komprimierte Texturen (VRAM-Kompression für Web)
 - Zielwert: 60 FPS auf Mittelklasse-Laptop, mind. 30 FPS auf „Niedrig“
-- Grafikstufe in den bestehenden Einstellungen als zusätzliche Auswahl im
-  vorhandenen Stil ergänzen (kein UI-Redesign); FPS-Anzeige nur im Debug-Modus
+- Einzige erlaubte UI-Ergänzung: Grafikstufe als zusätzliche Auswahl in den
+  bestehenden Einstellungen, exakt im vorhandenen Stil
+  (kein UI-Redesign); FPS-Anzeige nur im Debug-Modus
 
 ## Technik
-- Neue Module: game/client/src/render/{assets,materials,shaders,
-  postfx,terrain,vegetation,water,particles}/
-- Bestehende Render-Schnittstelle beibehalten, damit Spiellogik nicht
+- Neue Ordner: game/scripts/render/, game/shaders/, game/assets/models/,
+  game/assets/textures/ (Terrain, Vegetation, Wasser, Partikel als eigene Skripte)
+- Bestehende Schnittstelle von garden_world beibehalten, damit Spiellogik nicht
   angepasst werden muss
 - README um Abschnitt „Grafik & Modelle ergänzen“ erweitern
 

@@ -1,0 +1,9 @@
+services:
+  beetschwestern:
+    image: ghcr.io/jbkunama1/hai-beetschwestern:${IMAGE_TAG:-latest}
+    container_name: hai-beetschwestern
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8090}:80"
+    environment:
+      - TZ=${TZ:-Europe/Berlin}
