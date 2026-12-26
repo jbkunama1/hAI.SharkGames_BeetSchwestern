@@ -33,6 +33,7 @@ Aus einem verwilderten Grundstück wird Saison für Saison dein individueller Tr
 .
 ├── PROMPT.md               Hauptprompt für die KI-Umsetzung
 ├── PROMPT_WIRTSCHAFT.md    Optionaler Erweiterungsprompt Wirtschaftssystem
+├── PROMPT_SOUND.md         Optionaler Erweiterungsprompt Sound & Töne
 ├── README.md
 └── game/
     ├── client/             Frontend (TypeScript, Vite, Three.js)
@@ -73,3 +74,4 @@ Die Entwicklung erfolgt über KI-Prompts:
 |---|---|
 | 📜 [`PROMPT.md`](PROMPT.md) | Hauptprompt für das komplette Spiel |
 | 💰 [`PROMPT_WIRTSCHAFT.md`](PROMPT_WIRTSCHAFT.md) | Optionale Erweiterung: Wochenmarkt, Verarbeitung, Gartenbesuche, Kosten, Finanzübersicht (Abschnitte einzeln umsetzbar) |
+| 🔊 [`PROMPT_SOUND.md`](PROMPT_SOUND.md) | Optionale Erweiterung: UI-Töne, Garten- und Umgebungsgeräusche, Musik, Stimm-Laute von Flora & Rosa (prozedural, ohne Audiodateien lauffähig) |
