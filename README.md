@@ -35,6 +35,7 @@ Aus einem verwilderten Grundstück wird Saison für Saison dein individueller Tr
 ├── PROMPT_WIRTSCHAFT.md    Optionaler Erweiterungsprompt Wirtschaftssystem
 ├── PROMPT_SOUND.md         Optionaler Erweiterungsprompt Sound & Töne
 ├── PROMPT_NACHBARSCHAFT.md  Optionaler Erweiterungsprompt Nachbarschaft, Café & Events
+├── PROMPT_SCHULMODUS.md    Optionaler Erweiterungsprompt Schulmodus
 ├── README.md
 └── game/
     ├── client/             Frontend (TypeScript, Vite, Three.js)
@@ -77,3 +78,4 @@ Die Entwicklung erfolgt über KI-Prompts:
 | 💰 [`PROMPT_WIRTSCHAFT.md`](PROMPT_WIRTSCHAFT.md) | Optionale Erweiterung: Wochenmarkt, Verarbeitung, Gartenbesuche, Kosten, Finanzübersicht (Abschnitte einzeln umsetzbar) |
 | 🔊 [`PROMPT_SOUND.md`](PROMPT_SOUND.md) | Optionale Erweiterung: UI-Töne, Garten- und Umgebungsgeräusche, Musik, Stimm-Laute von Flora & Rosa (prozedural, ohne Audiodateien lauffähig) |
 | 🏘️ [`PROMPT_NACHBARSCHAFT.md`](PROMPT_NACHBARSCHAFT.md) | Optionale Erweiterung: Nachbarschaft, Gartencafé & Hofladen, Events, neue Grundstücke, Entwicklungsstufen (baut auf Wirtschaft auf) |
+| 🏫 [`PROMPT_SCHULMODUS.md`](PROMPT_SCHULMODUS.md) | Optionale Erweiterung: Schulmodus mit Lehrkraft-Bereich, Klassencodes (DSGVO-konform, nur Spitznamen), Unterrichts-Aufträgen, Lernmodus, Beamer-Ansicht und Export |
