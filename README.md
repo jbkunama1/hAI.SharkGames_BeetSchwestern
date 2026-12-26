@@ -31,7 +31,8 @@ Aus einem verwilderten Grundstück wird Saison für Saison dein individueller Tr
 
 ```text
 .
-├── PROMPT.md               Entwicklungsprompt für die KI-Umsetzung
+├── PROMPT.md               Hauptprompt für die KI-Umsetzung
+├── PROMPT_WIRTSCHAFT.md    Optionaler Erweiterungsprompt Wirtschaftssystem
 ├── README.md
 └── game/
     ├── client/             Frontend (TypeScript, Vite, Three.js)
@@ -66,4 +67,9 @@ Spiellogik (`core/`) und Darstellung (`render/`, `ui/`) bleiben strikt getrennt.
 
 ## 📝 Entwicklung
 
-Der vollständige Entwicklungsauftrag steht in [`PROMPT.md`](PROMPT.md).
+Die Entwicklung erfolgt über KI-Prompts:
+
+| Datei | Inhalt |
+|---|---|
+| 📜 [`PROMPT.md`](PROMPT.md) | Hauptprompt für das komplette Spiel |
+| 💰 [`PROMPT_WIRTSCHAFT.md`](PROMPT_WIRTSCHAFT.md) | Optionale Erweiterung: Wochenmarkt, Verarbeitung, Gartenbesuche, Kosten, Finanzübersicht (Abschnitte einzeln umsetzbar) |
