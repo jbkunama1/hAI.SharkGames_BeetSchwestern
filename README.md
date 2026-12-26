@@ -77,5 +77,5 @@ Die Entwicklung erfolgt über KI-Prompts:
 | 📜 [`PROMPT.md`](PROMPT.md) | Hauptprompt für das komplette Spiel |
 | 💰 [`PROMPT_WIRTSCHAFT.md`](PROMPT_WIRTSCHAFT.md) | Optionale Erweiterung: Wochenmarkt, Verarbeitung, Gartenbesuche, Kosten, Finanzübersicht (Abschnitte einzeln umsetzbar) |
 | 🔊 [`PROMPT_SOUND.md`](PROMPT_SOUND.md) | Optionale Erweiterung: UI-Töne, Garten- und Umgebungsgeräusche, Musik, Stimm-Laute von Flora & Rosa (prozedural, ohne Audiodateien lauffähig) |
-| 🏘️ [`PROMPT_NACHBARSCHAFT.md`](PROMPT_NACHBARSCHAFT.md) | Optionale Erweiterung: Nachbarschaft, Gartencafé & Hofladen, Events, neue Grundstücke, Entwicklungsstufen (baut auf Wirtschaft auf) |
+| 🏘️ [`PROMPT_NACHBARSCHAFT.md`](PROMPT_NACHBARSCHAFT.md) | Optionale Erweiterung in einer Ausbaustufe: 5 Nachbarn mit Herzen & Pinnwand, Gartencafé, 4 Jahreszeiten-Events (setzt Wirtschaft voraus) |
 | 🏫 [`PROMPT_SCHULMODUS.md`](PROMPT_SCHULMODUS.md) | Optionale Erweiterung: Schulmodus mit Lehrkraft-Bereich, Klassencodes (DSGVO-konform, nur Spitznamen), Unterrichts-Aufträgen, Lernmodus, Beamer-Ansicht und Export |
