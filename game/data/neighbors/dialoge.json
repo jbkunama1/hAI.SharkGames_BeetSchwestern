@@ -1,0 +1,104 @@
+{
+  "dialogues": {
+    "herr_krause": {
+      "low": [
+        "Hm. Neuer Nachbar also. Pass bloß auf, dass der Wildwuchs nicht rüberweht!",
+        "Früher war hier alles voller Brennnesseln. Na ja, ein Hochbeet ist wenigstens ein Anfang.",
+        "Tomaten brauchen Sonne und Geduld – nicht dieses ewige Hin-und-Her-Geräume!"
+      ],
+      "mid": [
+        "Gar nicht übel, wie deine Strauchtomaten stehen. Ich geb's ungern zu, aber du hast ein Händchen dafür.",
+        "Wenn du mal ordentlich erntest, können wir gern über mein altes Saatgut reden.",
+        "Ein gepflegter Garten hält den Kopf frisch. Weiter so!"
+      ],
+      "high": [
+        "Also wirklich: Dein Garten ist der schönste in der ganzen Straße. Sag aber niemandem, dass ich das gesagt habe!",
+        "Bei einer Tasse Kaffee in deinem Gartencafé vergesse ich glatt das Meckern.",
+        "Du bist ein echter Gewinn für unsere Nachbarschaft. Auf gute Ernte!"
+      ],
+      "gift_favorite": "Nanu – frische Strauchtomaten?! Die riechen ja wie früher bei meinem Großvater! Danke!",
+      "gift_wishlist": "Das kommt mir gerade recht. Besten Dank, wirklich anständig von dir!",
+      "gift_neutral": "Hm, danke. Kann man immer gebrauchen."
+    },
+    "frau_oeztuerk": {
+      "low": [
+        "Hallo liebe Nachbarschaft! Wenn du Lavendel oder Ringelblumen pflanzt, besuchen dich bald meine Bienen!",
+        "Ein blühender Garten ist wie ein kleines Paradies für Summ- und Brummfreunde.",
+        "Komm jederzeit vorbei, wenn du Fragen zu Bienenweiden hast!"
+      ],
+      "mid": [
+        "Meine Bienen fliegen morgens als Erstes über deinen Zaun – so viel Nektar gibt es sonst nirgends!",
+        "Dein Garten duftet schon von weitem nach Kräutern und Blüten. Wundervoll!",
+        "Ab drei Herzen tausche ich dir gern meinen frischen Blütenhonig gegen deinen Lavendel."
+      ],
+      "high": [
+        "Zwischen deinen Beeten summt es wie in einem kleinen Konzert! Meine Völker danken es dir von Herzen.",
+        "Du hast hier eine echte Oase für Mensch und Natur geschaffen.",
+        "Für gute Freunde hebe ich immer das allerbeste Glas Sommerhonig auf!"
+      ],
+      "gift_favorite": "Oh, duftender Lavendel! Meine Bienen werden vor Freude tanzen – tausend Dank!",
+      "gift_wishlist": "Wie aufmerksam von dir! Genau das habe ich mir gewünscht.",
+      "gift_neutral": "Vielen lieben Dank für das schöne Geschenk!"
+    },
+    "mia": {
+      "low": [
+        "Hallo!! Hast du schon Käfer in deinem Garten gesehen? Ich suche heute einen Siebenpunkt!",
+        "Wenn du ein Insektenhotel baust, ziehen da bestimmt ganz viele lustige Krabbler ein!",
+        "Boah, wächst da bald was Süßes? Ich liebe Erdbeeren!"
+      ],
+      "mid": [
+        "Guck mal, unter deinem Hochbeet wohnt ein riesiger Laufkäfer! Ich hab ihn Emil genannt!",
+        "Dein Garten ist voll cool! Darf ich beim nächsten Mal wieder mit meiner Lupe kommen?",
+        "Wenn wir richtige Freunde sind, tausche ich meine besten Setzlinge mit dir!"
+      ],
+      "high": [
+        "Dein Garten ist der allerallerbeste Käfer-Spielplatz im ganzen Dorf!",
+        "Ich hab Flora und Rosa erzählt, dass du die süßesten Erdbeeren der Welt hast!",
+        "Danke, dass ich immer bei dir forschen darf! Du bist die beste Nachbarschaft!"
+      ],
+      "gift_favorite": "Juhuu, Gartenerdbeeren!! Die sind so lecker – und die Käfer mögen die Blätter auch!",
+      "gift_wishlist": "Oh wie toll! Genau danach habe ich gesucht – dankeschön!",
+      "gift_neutral": "Danke! Das zeig ich gleich meinen Eltern!"
+    },
+    "jonas": {
+      "low": [
+        "Servus! Ich bin Jonas vom Dorfgasthaus. Wenn du frisches Basilikum oder Rosmarin ziehst, sag unbedingt Bescheid!",
+        "Nichts schlägt Zutaten, die erst vor zehn Minuten geerntet wurden.",
+        "Ein eigenes Gartencafé wäre hier übrigens ein echter Traum – die Gäste würden es lieben!"
+      ],
+      "mid": [
+        "Der Duft aus deinem Kräuterbeet macht mich richtig kreativ! Mir fallen schon drei neue Rezepte ein.",
+        "Qualität schmeckt man sofort – dein Bio-Anbau ist absolut erstklassig.",
+        "Lust auf einen Tausch? Für frisches Basilikum rücke ich gern mein hausgemachtes Chutney raus!"
+      ],
+      "high": [
+        "Von deinem Garten können sich manche Profibetriebe eine Scheibe abschneiden – grandioses Aroma!",
+        "Wenn dein Gartencafé geöffnet hat, schicke ich dir meine Stammgäste zum Nachmittagskuchen vorbei!",
+        "Mit dir zusammen wird unser Dorf noch zum kulinarischen Geheimtipp!"
+      ],
+      "gift_favorite": "Frisches Basilikum! Dieses Aroma – einfach fantastisch! Heute Abend gibt's Pesto!",
+      "gift_wishlist": "Perfekt für meine Küche! Herzlichen Dank für die tolle Qualität!",
+      "gift_neutral": "Super, vielen Dank! Dafür finde ich sofort eine leckere Verwendung."
+    },
+    "frau_weber": {
+      "low": [
+        "Guten Tag! Als Vorsitzende des Gartenvereins begrüße ich Sie herzlich. Ordnung und Blütenpracht sind uns sehr wichtig.",
+        "Ein stimmiges Gesamtbild aus Sitzplätzen, Wegen und blühenden Beeten macht Eindruck im ganzen Dorf.",
+        "Bei unseren Jahreszeiten-Events schaut der gesamte Verein genau hin – viel Erfolg!"
+      ],
+      "mid": [
+        "Beachtliche Fortschritte! Selbst der kritische Vorstand hat Ihren Garten kürzlich gelobt.",
+        "Duftrosen und eine liebevolle Beleuchtung verleihen Ihrem Grundstück echtes Vorzeige-Flair.",
+        "Ich freue mich, dass Sie unsere Nachbarschaft so engagiert bereichern!"
+      ],
+      "high": [
+        "Chapeau! Ihr Traumgarten ist das leuchtende Aushängeschild unseres gesamten Gartenvereins!",
+        "Rosa und Flora schwärmen bei jeder Sitzung von Ihren Events und Ihrem Gartencafé.",
+        "Es ist mir eine Ehre, Sie als Mitglied unserer Dorfgemeinschaft zu zählen!"
+      ],
+      "gift_favorite": "Exquisite Duftrosen! Ein wahrer Traum für die Vase im Vereinsheim – meinen herzlichsten Dank!",
+      "gift_wishlist": "Ausgesprochen geschmackvoll ausgewählt. Vielen Dank!",
+      "gift_neutral": "Sehr aufmerksam von Ihnen, besten Dank!"
+    }
+  }
+}

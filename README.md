@@ -64,7 +64,7 @@ Spiellogik und Darstellung bleiben getrennt. Neue Pflanzen und Objekte werden oh
 ## 🚀 Deployment
 
 1. 🧩 Godot-Projekt nach `game/` legen (`game/project.godot` muss existieren)
-2. ⚙️ Push auf `main` → GitHub Actions exportiert das Spiel headless mit Godot 4.5.1 und pusht `ghcr.io/jbkunama1/hai-beetschwestern:latest`
+2. ⚙️ Push auf `main` → GitHub Actions exportiert das Spiel headless mit Godot 4.5.2 und pusht `ghcr.io/jbkunama1/hai-beetschwestern:latest`
    (ohne `game/project.godot` wird der Build übersprungen)
 3. 📦 In Portainer einen Stack `hai-beetschwestern` aus `docker-compose.yml` anlegen, ohne Traefik
 4. 🔌 Umgebungsvariablen aus `.env.example` setzen: `PORT` (Standard `8090`), `IMAGE_TAG`, `TZ`
@@ -72,7 +72,7 @@ Spiellogik und Darstellung bleiben getrennt. Neue Pflanzen und Objekte werden oh
 
 - 💾 Kein Volume nötig: Spielstände liegen im Browser (IndexedDB)
 - 🔐 Keine Geheimnisse im Repository
-- 🔁 Godot-Version anpassen: `docker build --build-arg GODOT_VERSION=4.5.1 .`
+- 🔁 Godot-Version anpassen: `docker build --build-arg GODOT_VERSION=4.5.2 .`
 
 ## 📝 Entwicklung
 

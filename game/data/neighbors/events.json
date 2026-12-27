@@ -1,0 +1,124 @@
+{
+  "events": [
+    {
+      "id": "ev_fruehlingsfest",
+      "name": "Frühlingsfest",
+      "season_index": 0,
+      "season_name": "Frühling",
+      "accent_color": "#88C77E",
+      "description": "Das ganze Dorf begrüßt die ersten Blüten! Schmücke deinen Garten mit Frühlingsblumen, gemütlichen Sitzplätzen und süßen Leckereien.",
+      "requirements": [
+        { "type": "seats", "min": 2, "label": "Mind. 2 Sitzplätze (Bank, Pavillon oder Café)" },
+        { "type": "plants_any", "ids": ["tulpe", "ringelblume", "lavendel", "rose"], "min": 2, "label": "Mind. 2 blühende Frühlingspflanzen (Tulpe, Ringelblume, Lavendel oder Rose)" },
+        { "type": "decor", "min": 1, "label": "Mind. 1 Deko- oder Öko-Element (Rosenbogen, Vogeltränke, Insektenhotel)" },
+        { "type": "cafe_open", "min": 1, "label": "Gartencafé gebaut & geöffnet" }
+      ],
+      "preferred_recipes": ["cafe_salat", "cafe_erdbeerkuchen", "cafe_limonade"],
+      "rewards": {
+        "1": { "money": 140, "reputation": 5.0, "xp": 50 },
+        "2": { "money": 260, "reputation": 10.0, "xp": 95 },
+        "3": { "money": 420, "reputation": 16.0, "xp": 150 }
+      },
+      "rosa_quotes": {
+        "low": "Ein netter Anfang fürs Frühlingsfest – ein paar mehr Blüten und Sitzplätze würden das Bild abrunden!",
+        "mid": "Wunderschöne Frühlingsstimmung! Die Gäste fühlen sich zwischen deinen Beeten richtig wohl.",
+        "high": "Was für ein Blütentraum! Rosa-Gold-Perfektion – das ganze Dorf schwärmt von deiner Deko!"
+      },
+      "flora_quotes": {
+        "low": "Die Gäste hätten sich über mehr frische Kleinigkeiten aus dem Gartencafé gefreut.",
+        "mid": "Lecker und erntefrisch! Dein Frühlingsmenü kam bei allen Nachbarn richtig gut an.",
+        "high": "Kulinarische Spitze! Frischer Salat, Erdbeerkuchen und Getränke aus eigener Ernte – einfach herrlich!"
+      }
+    },
+    {
+      "id": "ev_grillabend",
+      "name": "Grillabend",
+      "season_index": 1,
+      "season_name": "Sommer",
+      "accent_color": "#E59A4B",
+      "description": "Ein lauer Sommerabend unter Lichterketten! Lade die Nachbarn auf kühle Limonade, frischen Salat und lange Gespräche ein.",
+      "requirements": [
+        { "type": "seats", "min": 4, "label": "Mind. 4 Sitzplätze für alle Sommergäste" },
+        { "type": "lights", "min": 2, "label": "Mind. 2 Lichtquellen (Gartenlaterne oder Lichterkette)" },
+        { "type": "plants_any", "ids": ["tomate", "basilikum", "sonnenblume", "erdbeere"], "min": 2, "label": "Mind. 2 Sommerpflanzen (Tomate, Basilikum, Sonnenblume oder Erdbeere)" },
+        { "type": "cafe_open", "min": 1, "label": "Gartencafé gebaut & geöffnet" }
+      ],
+      "preferred_recipes": ["cafe_limonade", "cafe_salat", "cafe_erdbeerkuchen"],
+      "rewards": {
+        "1": { "money": 160, "reputation": 6.0, "xp": 60 },
+        "2": { "money": 300, "reputation": 11.0, "xp": 110 },
+        "3": { "money": 480, "reputation": 18.0, "xp": 170 }
+      },
+      "rosa_quotes": {
+        "low": "Für einen richtigen Grillabend fehlen noch ein paar gemütliche Plätze und warmes Abendlicht.",
+        "mid": "Tolles Sommer-Ambiente! Die Lichter funkeln und alle haben Platz zum Plaudern.",
+        "high": "Magischer Sommerabend! Besser hätte ich das Licht- und Sitzkonzept selbst nicht gestalten können!"
+      },
+      "flora_quotes": {
+        "low": "Ein paar mehr erfrischende Speisen und Getränke hätten den Sommerabend noch runder gemacht.",
+        "mid": "Herrlich frisch! Jonas und die anderen Gäste loben deine Sommerküche.",
+        "high": "Ein Sommerfest für den Gaumen! Kühle Limonade, Erdbeerkuchen und knackiger Salat – 10 von 10!"
+      }
+    },
+    {
+      "id": "ev_kuerbisfest",
+      "name": "Kürbisfest",
+      "season_index": 2,
+      "season_name": "Herbst",
+      "accent_color": "#D47234",
+      "description": "Erntezeit in warmen Goldtönen! Feiere den Herbst mit Kürbissen, Äpfeln, stimmungsvollen Laternen und heißer Kürbissuppe.",
+      "requirements": [
+        { "type": "seats", "min": 2, "label": "Mind. 2 Sitzplätze" },
+        { "type": "lights", "min": 2, "label": "Mind. 2 Lichtquellen für goldene Herbststimmung" },
+        { "type": "plants_any", "ids": ["kuerbis", "dahlie", "apfelbaum", "rosmarin"], "min": 2, "label": "Mind. 2 Herbstpflanzen (Kürbis, Dahlie, Apfelbaum oder Rosmarin)" },
+        { "type": "cafe_open", "min": 1, "label": "Gartencafé gebaut & geöffnet" }
+      ],
+      "preferred_recipes": ["cafe_kuerbissuppe", "cafe_apfelsaft"],
+      "rewards": {
+        "1": { "money": 170, "reputation": 6.0, "xp": 65 },
+        "2": { "money": 320, "reputation": 12.0, "xp": 120 },
+        "3": { "money": 520, "reputation": 19.0, "xp": 180 }
+      },
+      "rosa_quotes": {
+        "low": "Ein bisschen mehr Herbst-Atmosphäre mit Laternen und Sitzplätzen würde das Fest noch gemütlicher machen.",
+        "mid": "Wunderbar warm und herbstlich gestaltet – das sieht aus wie auf einer Postkarte!",
+        "high": "Herbst-Perfektion! Frau Weber macht schon Fotos für die Dorfchronik!"
+      },
+      "flora_quotes": {
+        "low": "Ohne warme Kürbissuppe oder frischen Apfelsaft fehlt beim Kürbisfest noch das gewisse Etwas.",
+        "mid": "Herzhaft und wohltuend! Die Nachbarn wärmen sich gern an deiner Herbstkarte.",
+        "high": "Himmlische Kürbissuppe und goldener Apfelsaft – sogar Herr Krause hat Nachschlag geholt!"
+      }
+    },
+    {
+      "id": "ev_lichterabend",
+      "name": "Lichterabend",
+      "season_index": 3,
+      "season_name": "Winter",
+      "accent_color": "#7BA4D0",
+      "description": "Wenn es früh dunkel wird, erstrahlt dein Garten im warmen Kerzen- und Laternenschein bei dampfendem Kräutertee.",
+      "requirements": [
+        { "type": "lights", "min": 3, "label": "Mind. 3 Lichtquellen (Laternen oder Lichterketten)" },
+        { "type": "seats", "min": 2, "label": "Mind. 2 gemütliche Sitzplätze" },
+        { "type": "decor", "min": 1, "label": "Mind. 1 wintertaugliche Deko oder Bauwerk (Pavillon, Rosenbogen, Vogeltränke)" },
+        { "type": "cafe_open", "min": 1, "label": "Gartencafé gebaut & geöffnet" }
+      ],
+      "preferred_recipes": ["cafe_kraeutertee", "cafe_kuerbissuppe", "cafe_apfelsaft"],
+      "rewards": {
+        "1": { "money": 180, "reputation": 7.0, "xp": 70 },
+        "2": { "money": 340, "reputation": 13.0, "xp": 130 },
+        "3": { "money": 560, "reputation": 20.0, "xp": 200 }
+      },
+      "rosa_quotes": {
+        "low": "Für einen echten Lichterabend braucht dein Garten noch mehr funkelnde Laternen und Lichterketten.",
+        "mid": "So heimelig! Die warmen Lichter tauchen den ganzen Garten in Winterzauber.",
+        "high": "Ein echtes Wintermärchen! Dein Lichterabend wird im Dorf noch jahrelang in Erinnerung bleiben!"
+      },
+      "flora_quotes": {
+        "low": "Ein heißer Kräutertee oder eine Suppe im Café hätten alle wunderbar aufgewärmt.",
+        "mid": "Wohlig warm und aromatisch – genau das Richtige für einen klaren Winterabend!",
+        "high": "Dampfender Kräutertee und wärmende Köstlichkeiten – deine Gäste wollen gar nicht mehr nach Hause!"
+      }
+    }
+  ]
+}

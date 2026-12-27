@@ -1,0 +1,454 @@
+{
+  "meta": {
+    "version": 1,
+    "models_dir": "res://assets/models/",
+    "fallback_enabled": true
+  },
+  "objects": {
+    "hochbeet_holz": {
+      "datei": "res://assets/models/raised_bed.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "raised_bed_wood",
+      "terrain_paint": "soil",
+      "wind_strength": 0.0
+    },
+    "hochbeet_stein": {
+      "datei": "res://assets/models/bed_stone.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "raised_bed_stone",
+      "terrain_paint": "soil",
+      "wind_strength": 0.0
+    },
+    "kraeuterspirale": {
+      "datei": "res://assets/models/bed_herb_spiral.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "herb_spiral",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "terrakotta_kuebel": {
+      "datei": "res://assets/models/bed_terracotta.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 16.0, "far": 44.0 },
+      "fallback_type": "terracotta_pot",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "blumenkasten": {
+      "datei": "res://assets/models/bed_flowerbox.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 16.0, "far": 44.0 },
+      "fallback_type": "flowerbox",
+      "terrain_paint": "soil",
+      "wind_strength": 0.0
+    },
+    "holzbank_kissen": {
+      "datei": "res://assets/models/wooden_bench.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 52.0 },
+      "fallback_type": "bench",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "pavillon": {
+      "datei": "res://assets/models/garden_pavilion.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 24.0, "far": 64.0 },
+      "fallback_type": "pavilion",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "rosenbogen": {
+      "datei": "res://assets/models/rose_arch.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 56.0 },
+      "fallback_type": "arch",
+      "terrain_paint": "path",
+      "wind_strength": 0.04
+    },
+    "natursteinweg": {
+      "datei": "res://assets/models/stone_path.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "stone_path",
+      "terrain_paint": "path",
+      "wind_strength": 0.0
+    },
+    "staketenzaun": {
+      "datei": "res://assets/models/wood_fence.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 50.0 },
+      "fallback_type": "fence",
+      "terrain_paint": "none",
+      "wind_strength": 0.0
+    },
+    "gartenlaterne": {
+      "datei": "res://assets/models/garden_lantern.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 52.0 },
+      "fallback_type": "lantern",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "lichterkette": {
+      "datei": "res://assets/models/fairy_lights.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 54.0 },
+      "fallback_type": "fairy_lights",
+      "terrain_paint": "none",
+      "wind_strength": 0.02
+    },
+    "insektenhotel": {
+      "datei": "res://assets/models/insect_hotel.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "wood_house",
+      "terrain_paint": "none",
+      "wind_strength": 0.0
+    },
+    "vogeltraenke": {
+      "datei": "res://assets/models/bird_bath.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "bird_bath",
+      "terrain_paint": "gravel",
+      "water_surface": { "radius": 0.24, "y": 0.64 },
+      "wind_strength": 0.0
+    },
+    "gartenteich": {
+      "datei": "res://assets/models/garden_pond.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 56.0 },
+      "fallback_type": "pond",
+      "terrain_paint": "gravel",
+      "water_surface": { "radius": 0.44, "y": 0.085 },
+      "wind_strength": 0.0
+    },
+    "regentonne": {
+      "datei": "res://assets/models/rain_barrel.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "barrel",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "zisterne": {
+      "datei": "res://assets/models/water_cistern.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "barrel",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "kompost": {
+      "datei": "res://assets/models/compost_bin.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "raised_bed_wood",
+      "terrain_paint": "soil",
+      "wind_strength": 0.0
+    },
+    "solarpaneel": {
+      "datei": "res://assets/models/solar_panel.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 50.0 },
+      "fallback_type": "wood_house",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "marktstand": {
+      "datei": "res://assets/models/market_stand.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 22.0, "far": 58.0 },
+      "fallback_type": "pavilion",
+      "terrain_paint": "path",
+      "wind_strength": 0.0
+    },
+    "gartenkueche": {
+      "datei": "res://assets/models/station_kitchen.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 22.0, "far": 58.0 },
+      "fallback_type": "wood_house",
+      "terrain_paint": "path",
+      "wind_strength": 0.0
+    },
+    "kraeutertrockner": {
+      "datei": "res://assets/models/station_herb_dryer.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 54.0 },
+      "fallback_type": "wood_house",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "saftpresse": {
+      "datei": "res://assets/models/station_juice_press.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 54.0 },
+      "fallback_type": "barrel",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "bienenstock": {
+      "datei": "res://assets/models/station_beehive.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 50.0 },
+      "fallback_type": "wood_house",
+      "terrain_paint": "none",
+      "wind_strength": 0.0
+    },
+    "huehnerstall": {
+      "datei": "res://assets/models/station_chicken_coop.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 22.0, "far": 56.0 },
+      "fallback_type": "wood_house",
+      "terrain_paint": "soil",
+      "wind_strength": 0.0
+    },
+    "bindetisch": {
+      "datei": "res://assets/models/station_florist_table.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 52.0 },
+      "fallback_type": "bench",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
+    "anzuchtbereich": {
+      "datei": "res://assets/models/station_nursery.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 20.0, "far": 54.0 },
+      "fallback_type": "raised_bed_wood",
+      "terrain_paint": "soil",
+      "wind_strength": 0.0
+    },
+    "gartencafe": {
+      "datei": "res://assets/models/garden_cafe.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 24.0, "far": 64.0 },
+      "fallback_type": "pavilion",
+      "terrain_paint": "path",
+      "wind_strength": 0.0
+    }
+  },
+  "plants": {
+    "tomate": {
+      "datei": "res://assets/models/tomato_stage_4.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [
+        "res://assets/models/tomato_stage_0.glb",
+        "res://assets/models/tomato_stage_1.glb",
+        "res://assets/models/tomato_stage_2.glb",
+        "res://assets/models/tomato_stage_3.glb",
+        "res://assets/models/tomato_stage_4.glb"
+      ],
+      "lod": { "near": 16.0, "far": 44.0 },
+      "fallback_type": "bush_fruit",
+      "wind_strength": 0.06
+    },
+    "basilikum": {
+      "datei": "res://assets/models/herb_basil.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 14.0, "far": 40.0 },
+      "fallback_type": "herb_tuft",
+      "wind_strength": 0.07
+    },
+    "rosmarin": {
+      "datei": "res://assets/models/herb_rosemary.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 14.0, "far": 40.0 },
+      "fallback_type": "herb_tuft",
+      "wind_strength": 0.06
+    },
+    "minze": {
+      "datei": "res://assets/models/herb_mint.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 14.0, "far": 40.0 },
+      "fallback_type": "herb_tuft",
+      "wind_strength": 0.07
+    },
+    "thymian": {
+      "datei": "res://assets/models/herb_thyme.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 14.0, "far": 40.0 },
+      "fallback_type": "herb_tuft",
+      "wind_strength": 0.06
+    },
+    "salbei": {
+      "datei": "res://assets/models/herb_sage.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 14.0, "far": 40.0 },
+      "fallback_type": "herb_tuft",
+      "wind_strength": 0.06
+    },
+    "lavendel": {
+      "datei": "res://assets/models/flower_lavender.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 16.0, "far": 44.0 },
+      "fallback_type": "flower_cluster",
+      "wind_strength": 0.08
+    },
+    "sonnenblume": {
+      "datei": "res://assets/models/flower_sunflower.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 18.0, "far": 48.0 },
+      "fallback_type": "flower_tall",
+      "wind_strength": 0.09
+    },
+    "ringelblume": {
+      "datei": "res://assets/models/flower_marigold.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 15.0, "far": 42.0 },
+      "fallback_type": "flower_cluster",
+      "wind_strength": 0.07
+    },
+    "tulpe": {
+      "datei": "res://assets/models/flower_tulip.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 15.0, "far": 42.0 },
+      "fallback_type": "flower_cluster",
+      "wind_strength": 0.08
+    },
+    "rose": {
+      "datei": "res://assets/models/flower_rose.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 16.0, "far": 44.0 },
+      "fallback_type": "flower_cluster",
+      "wind_strength": 0.06
+    },
+    "dahlie": {
+      "datei": "res://assets/models/flower_dahlia.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 16.0, "far": 44.0 },
+      "fallback_type": "flower_cluster",
+      "wind_strength": 0.07
+    },
+    "apfelbaum": {
+      "datei": "res://assets/models/tree_apple.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 24.0, "far": 72.0 },
+      "fallback_type": "tree_round",
+      "wind_strength": 0.05
+    },
+    "erdbeere": {
+      "datei": "res://assets/models/plant_strawberry.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 14.0, "far": 40.0 },
+      "fallback_type": "bush_fruit",
+      "wind_strength": 0.05
+    },
+    "kuerbis": {
+      "datei": "res://assets/models/plant_pumpkin.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 16.0, "far": 44.0 },
+      "fallback_type": "bush_fruit",
+      "wind_strength": 0.04
+    }
+  },
+  "props": {
+    "weed_clump": {
+      "datei": "res://assets/models/weed_clump.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 14.0, "far": 38.0 },
+      "fallback_type": "weed_tuft",
+      "wind_strength": 0.08
+    },
+    "perimeter_tree": {
+      "datei": "res://assets/models/tree_apple.glb",
+      "skalierung": [1.25, 1.25, 1.25],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 28.0, "far": 85.0 },
+      "fallback_type": "tree_round",
+      "wind_strength": 0.045
+    }
+  }
+}

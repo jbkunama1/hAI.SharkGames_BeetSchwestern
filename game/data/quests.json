@@ -1,0 +1,270 @@
+{
+  "quests": [
+    {
+      "id": "q1_traumbeet",
+      "title": "Phase 1: Dein erstes Traumbeet",
+      "giver": "beide",
+      "giver_label": "Flora & Rosa",
+      "prereqs": [],
+      "reward_money": 160,
+      "reward_xp": 100,
+      "star_boost": 0.1,
+      "unlock_label": "Schaltet Floras & Rosas Auftragsreihen frei",
+      "steps": [
+        {
+          "id": "build_raised_bed",
+          "speaker": "flora",
+          "short": "Baue ein Holzrahmen-Hochbeet (B)",
+          "dialogue": "Willkommen auf deinem neuen Grundstück! Ich bin Flora. Lass uns starten: Öffne den Bau-Modus (B), wähle das Holzrahmen-Hochbeet und platziere es auf einer freien Wiesenfläche.",
+          "condition": { "type": "build", "targets": ["hochbeet_holz"], "count": 1 }
+        },
+        {
+          "id": "plant_tomato",
+          "speaker": "flora",
+          "short": "Pflanze eine Strauchtomate im Hochbeet (P)",
+          "dialogue": "Wunderbar! Wechsle jetzt in den Pflanz-Modus (P), wähle die Strauchtomate und pflanze sie direkt in dein neues Hochbeet.",
+          "condition": { "type": "plant", "targets": ["tomate"], "in_bed": true, "count": 1 }
+        },
+        {
+          "id": "water_tomato",
+          "speaker": "flora",
+          "short": "Gieße die Tomate mit der Gießkanne (G)",
+          "dialogue": "Perfekt gesetzt! Frische Saat braucht Feuchtigkeit. Schnapp dir die Gießkanne (G oder Klick in der Leiste) und gieße dein Tomatenbeet.",
+          "condition": { "type": "water", "targets": ["tomate"], "count": 1 }
+        },
+        {
+          "id": "build_bench",
+          "speaker": "rosa",
+          "short": "Platziere eine Holzbank mit Kissen (B)",
+          "dialogue": "Hallo, ich bin Rosa! Dein Beet sieht schon super aus, jetzt fehlt noch Gemütlichkeit. Platziere im Bau-Modus (B) eine Holzbank mit Kissen für entspannte Pausen.",
+          "condition": { "type": "build", "targets": ["holzbank_kissen"], "count": 1 }
+        },
+        {
+          "id": "take_photo",
+          "speaker": "rosa",
+          "short": "Mache einen Schnappschuss im Fotomodus (F)",
+          "dialogue": "Oh, wie einladend! Das müssen wir festhalten! Drücke F für den Fotomodus, probiere gerne Tageszeit oder Filter aus und klicke auf „Schnappschuss“.",
+          "condition": { "type": "photo", "count": 1 }
+        }
+      ],
+      "complete_speaker": "rosa",
+      "complete_dialogue": "Fantastisch gemacht! Dein erster Gartenbereich steht – du erhältst 160 € und 100 XP! Ab sofort haben Flora und ich viele spannende neue Projekte für dich!"
+    },
+    {
+      "id": "q2_kraeutervielfalt",
+      "title": "Floras Duftgarten: Kräutervielfalt",
+      "giver": "flora",
+      "giver_label": "Flora • Pflanzen",
+      "prereqs": ["q1_traumbeet"],
+      "reward_money": 220,
+      "reward_xp": 140,
+      "star_boost": 0.2,
+      "unlock_label": "Kräuter-Meisterbonus (+0,2 ★)",
+      "steps": [
+        {
+          "id": "build_herb_bed",
+          "speaker": "flora",
+          "short": "Baue eine Runde Kräuterspirale oder ein Stein-Hochbeet",
+          "dialogue": "Zeit für frische Küchendüfte! Baue im Bau-Modus (B) eine Runde Kräuterspirale oder ein warmes Stein-Hochbeet – mediterrane Kräuter lieben speichernden Naturstein.",
+          "condition": { "type": "build", "targets": ["kraeuterspirale", "hochbeet_stein"], "count": 1 }
+        },
+        {
+          "id": "plant_3_herbs",
+          "speaker": "flora",
+          "short": "Pflanze 3 verschiedene duftende Kräuter",
+          "dialogue": "Jetzt wird es aromatisch! Pflanze drei verschiedene Kräuter (Basilikum, Rosmarin, Pfefferminze, Gartenthymian oder Heilsalbei) in deine Beete oder auf die Wiese.",
+          "condition": { "type": "plant", "category": "Kräuter", "count": 3, "distinct": true }
+        },
+        {
+          "id": "water_herbs",
+          "speaker": "flora",
+          "short": "Gieße deine Kräuter 2× mit der Gießkanne (G)",
+          "dialogue": "Wunderbare Auswahl! Gieße deine Kräuter zweimal sanft an, damit sie schnell kräftige Wurzeln bilden.",
+          "condition": { "type": "water", "category": "Kräuter", "count": 2 }
+        }
+      ],
+      "complete_speaker": "flora",
+      "complete_dialogue": "Mmhh, dieser herrliche Duft nach Rosmarin, Thymian und Minze! Dein Kräuterparadies bringt dir 220 €, 140 XP und +0,2 ★ ein!"
+    },
+    {
+      "id": "q3_bienenparadies",
+      "title": "Phase 2: Blühendes Bienenparadies",
+      "giver": "beide",
+      "giver_label": "Flora & Rosa",
+      "prereqs": ["q1_traumbeet"],
+      "reward_money": 260,
+      "reward_xp": 170,
+      "star_boost": 0.25,
+      "unlock_label": "Bienenfreund-Siegel (+0,25 ★)",
+      "steps": [
+        {
+          "id": "plant_3_flowers",
+          "speaker": "flora",
+          "short": "Pflanze 3 verschiedene bunte Blumen",
+          "dialogue": "Lass uns ein buntes Bienenparadies schaffen! Pflanze drei verschiedene Blumen – z. B. Lavendel, Sonnenblume, Ringelblume, Tulpe, Duftrose oder Prachtdahlie.",
+          "condition": { "type": "plant", "category": "Blumen", "count": 3, "distinct": true }
+        },
+        {
+          "id": "build_insect_hotel",
+          "speaker": "flora",
+          "short": "Baue ein Insektenhotel für Wildbienen",
+          "dialogue": "Die Blüten locken schon erste Besucher an! Baue jetzt ein Insektenhotel (Bau-Modus B), damit Wildbienen und Marienkäfer ein sicheres Zuhause finden.",
+          "condition": { "type": "build", "targets": ["insektenhotel"], "count": 1 }
+        },
+        {
+          "id": "build_bird_bath",
+          "speaker": "rosa",
+          "short": "Platziere eine Vogeltränke (B)",
+          "dialogue": "Ich finde, eine hübsche Naturstein-Vogeltränke rundet dein Bienenparadies perfekt ab! Sie spendet Vögeln und Insekten kühles Wasser.",
+          "condition": { "type": "build", "targets": ["vogeltraenke"], "count": 1 }
+        }
+      ],
+      "complete_speaker": "flora",
+      "complete_dialogue": "Dein Garten summt, blüht und zwitschert! Für dieses lebendige Bienenparadies bekommst du 260 €, 170 XP und +0,25 ★!"
+    },
+    {
+      "id": "q4_abendliche_lounge",
+      "title": "Rosas Abendliche Lounge",
+      "giver": "rosa",
+      "giver_label": "Rosa • Gestaltung",
+      "prereqs": ["q1_traumbeet"],
+      "reward_money": 240,
+      "reward_xp": 150,
+      "star_boost": 0.2,
+      "unlock_label": "Lounge-Flair (+0,2 ★)",
+      "steps": [
+        {
+          "id": "build_stone_paths",
+          "speaker": "rosa",
+          "short": "Lege 3 Natursteinplatten als Gartenpfad",
+          "dialogue": "Lass uns deine Sitzecke richtig gemütlich gestalten! Lege drei Natursteinplatten aus dem Bau-Modus (B), um deine Beete und Bank harmonisch zu verbinden.",
+          "condition": { "type": "build", "targets": ["natursteinweg"], "count": 3 }
+        },
+        {
+          "id": "build_2_lights",
+          "speaker": "rosa",
+          "short": "Platziere 2 Lichtquellen (Laterne oder Lichterkette)",
+          "dialogue": "Für magische Sommerabende fehlt warmes Licht! Setze zwei Gartenlaternen oder Lichterketten – bei Dämmerung strahlen sie automatisch auf.",
+          "condition": { "type": "build", "category": "Beleuchtung", "count": 2 }
+        },
+        {
+          "id": "build_deco_planter",
+          "speaker": "rosa",
+          "short": "Stelle einen Terrakotta-Kübel oder Blumenkasten auf",
+          "dialogue": "Noch ein letzter Farbtupfer: Platziere einen Terrakotta-Pflanzkübel oder blühenden Blumenkasten neben deiner Lounge!",
+          "condition": { "type": "build", "targets": ["terrakotta_kuebel", "blumenkasten"], "count": 1 }
+        }
+      ],
+      "complete_speaker": "rosa",
+      "complete_dialogue": "Oh, einfach traumhaft! Abends im Lichterschein auf der Bank sitzen – dafür gibt es 240 €, 150 XP und +0,2 ★!"
+    },
+    {
+      "id": "q5_selbstversorger",
+      "title": "Floras Selbstversorger-Beet",
+      "giver": "flora",
+      "giver_label": "Flora • Pflanzen",
+      "prereqs": ["q2_kraeutervielfalt"],
+      "reward_money": 300,
+      "reward_xp": 200,
+      "star_boost": 0.25,
+      "unlock_label": "Selbstversorger-Siegel (+0,25 ★)",
+      "steps": [
+        {
+          "id": "plant_companion",
+          "speaker": "flora",
+          "short": "Pflanze gute Nachbarn nebeneinander (Mischkultur)",
+          "dialogue": "Kennst du das Geheimnis gesunder Beete? Mischkultur! Pflanze z. B. Basilikum oder Ringelblume direkt neben eine Tomate – oder Lavendel neben eine Duftrose.",
+          "condition": { "type": "plant", "companion": true, "count": 1 }
+        },
+        {
+          "id": "plant_apple_tree",
+          "speaker": "flora",
+          "short": "Pflanze einen Zwerg-Apfelbaum (P)",
+          "dialogue": "Super kombiniert! Jetzt krönen wir deinen Nutzgarten mit einem Zwerg-Apfelbaum – er spendet lichten Schatten und knackige Ernte.",
+          "condition": { "type": "plant", "targets": ["apfelbaum"], "count": 1 }
+        },
+        {
+          "id": "harvest_2_crops",
+          "speaker": "flora",
+          "short": "Ernte 2 reife Pflanzen (Entdecken-Modus)",
+          "dialogue": "Zeit für den Lohn deiner Mühe! Lass deine Pflanzen reifen (gern mit 2x/4x Zeitraffer) und ernte zwei reife Pflanzen im Entdecken-Modus.",
+          "condition": { "type": "harvest", "count": 2 }
+        }
+      ],
+      "complete_speaker": "flora",
+      "complete_dialogue": "Frisch aus dem eigenen Garten schmeckt es am allerbesten! Du hast dir 300 €, 200 XP und +0,25 ★ verdient!"
+    },
+    {
+      "id": "q6_romantik_ecke",
+      "title": "Rosas Stilvolle Sitzecke",
+      "giver": "rosa",
+      "giver_label": "Rosa • Gestaltung",
+      "prereqs": ["q4_abendliche_lounge"],
+      "reward_money": 340,
+      "reward_xp": 220,
+      "star_boost": 0.3,
+      "unlock_label": "Meister-Gestaltung (+0,3 ★)",
+      "steps": [
+        {
+          "id": "build_rose_arch",
+          "speaker": "rosa",
+          "short": "Platziere einen romantischen Rosenbogen (B)",
+          "dialogue": "Lass uns ein echtes Schmuckstück zaubern! Setze einen weißen Rosenbogen als märchenhaften Eingang zu deiner Sitzecke.",
+          "condition": { "type": "build", "targets": ["rosenbogen"], "count": 1 }
+        },
+        {
+          "id": "build_pavilion",
+          "speaker": "rosa",
+          "short": "Baue einen gemütlichen Gartenpavillon (B)",
+          "dialogue": "Jetzt das Highlight: Ein luftiger Gartenpavillon! Darunter genießt man den Blick über alle Blütenbeete bei jedem Wetter.",
+          "condition": { "type": "build", "targets": ["pavillon"], "count": 1 }
+        },
+        {
+          "id": "plant_ornamental_flowers",
+          "speaker": "rosa",
+          "short": "Pflanze 2 edle Zierblumen (Rose, Tulpe oder Dahlie)",
+          "dialogue": "Rahme deinen Pavillon mit zwei verschiedenen Zierblumen ein – Duftrose, Frühlingstulpe oder Prachtdahlie sorgen für perfekte Harmonie!",
+          "condition": { "type": "plant", "targets": ["rose", "tulpe", "dahlie"], "count": 2, "distinct": true }
+        }
+      ],
+      "complete_speaker": "rosa",
+      "complete_dialogue": "Wie aus einem Gartenmagazin! Deine stilvolle Sitzecke bringt dir 340 €, 220 XP und +0,3 ★ ein!"
+    },
+    {
+      "id": "q7_naturgarten_oase",
+      "title": "Phase 3: Naturgarten-Oase",
+      "giver": "beide",
+      "giver_label": "Flora & Rosa",
+      "prereqs": ["q3_bienenparadies", "q2_kraeutervielfalt"],
+      "reward_money": 450,
+      "reward_xp": 300,
+      "star_boost": 0.4,
+      "unlock_label": "Traumgarten-Oase (+0,4 ★)",
+      "steps": [
+        {
+          "id": "build_pond",
+          "speaker": "rosa",
+          "short": "Lege einen Naturteich mit Seerose an (B)",
+          "dialogue": "Willkommen in Phase 3! Ein plätschernder Naturteich mit Kieselrand und Seerose ist das glitzernde Herzstück jeder Traumgarten-Oase.",
+          "condition": { "type": "build", "targets": ["gartenteich"], "count": 1 }
+        },
+        {
+          "id": "build_rain_barrel",
+          "speaker": "flora",
+          "short": "Stelle eine Regentonne auf (B)",
+          "dialogue": "Nachhaltigkeit gehört zu jedem echten Naturgarten: Mit einer Regentonne sammelst du Regenwasser und halbierst deine Gießkosten!",
+          "condition": { "type": "build", "targets": ["regentonne"], "count": 1 }
+        },
+        {
+          "id": "oase_photo",
+          "speaker": "rosa",
+          "short": "Erreiche 3,0 ★ und mache ein Oasen-Foto (F)",
+          "dialogue": "Fast geschafft! Schau, dass dein Garten mindestens 3,0 Sterne erreicht, und halte deine wunderschöne Naturgarten-Oase im Fotomodus (F) fest!",
+          "condition": { "type": "photo", "min_stars": 3.0, "count": 1 }
+        }
+      ],
+      "complete_speaker": "flora",
+      "complete_dialogue": "Herzlichen Glückwunsch! Du hast dein Grundstück in eine blühende Naturgarten-Oase verwandelt – +450 €, +300 XP und +0,4 ★! Viel Freude beim Weitergestalten!"
+    }
+  ]
+}

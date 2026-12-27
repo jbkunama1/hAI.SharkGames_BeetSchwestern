@@ -1,0 +1,172 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.95, 0.93, 0.85, 1, 0.84, 0.92, 0.80, 1, 0.72, 0.85, 0.70, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTex_bg"]
+gradient = SubResource("Gradient_bg")
+fill_from = Vector2(0.2, 0)
+fill_to = Vector2(0.8, 1)
+
+[node name="TitleScreen" type="Control" groups=["pf_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTex_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TopRightMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+
+[node name="BtnMute" type="Button" parent="TopRightMargin"]
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2
+focus_mode = 0
+text = "Ton: An"
+
+[node name="CenterMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="MainCard" type="PanelContainer" parent="CenterMargin"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBox" type="VBoxContainer" parent="CenterMargin/MainCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterMargin/MainCard/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="LogoRect" type="TextureRect" parent="CenterMargin/MainCard/VBox/HeaderRow"]
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleVBox" type="VBoxContainer" parent="CenterMargin/MainCard/VBox/HeaderRow"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="CenterMargin/MainCard/VBox/HeaderRow/TitleVBox"]
+layout_mode = 2
+text = "BeetSchwestern: Mein Traumgarten"
+
+[node name="SubtitleLabel" type="Label" parent="CenterMargin/MainCard/VBox/HeaderRow/TitleVBox"]
+layout_mode = 2
+text = "Deine entspannte 3D-Gartensimulation mit Flora & Rosa"
+
+[node name="SistersRow" type="HBoxContainer" parent="CenterMargin/MainCard/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="FloraBox" type="VBoxContainer" parent="CenterMargin/MainCard/VBox/SistersRow"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="FloraPortrait" type="TextureRect" parent="CenterMargin/MainCard/VBox/SistersRow/FloraBox"]
+custom_minimum_size = Vector2(148, 148)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FloraName" type="Label" parent="CenterMargin/MainCard/VBox/SistersRow/FloraBox"]
+layout_mode = 2
+text = "Flora • Pflanzen-Expertin"
+horizontal_alignment = 1
+
+[node name="RosaBox" type="VBoxContainer" parent="CenterMargin/MainCard/VBox/SistersRow"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="RosaPortrait" type="TextureRect" parent="CenterMargin/MainCard/VBox/SistersRow/RosaBox"]
+custom_minimum_size = Vector2(148, 148)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RosaName" type="Label" parent="CenterMargin/MainCard/VBox/SistersRow/RosaBox"]
+layout_mode = 2
+text = "Rosa • Gartengestalterin"
+horizontal_alignment = 1
+
+[node name="WelcomeBubble" type="PanelContainer" parent="CenterMargin/MainCard/VBox"]
+layout_mode = 2
+
+[node name="WelcomeLabel" type="Label" parent="CenterMargin/MainCard/VBox/WelcomeBubble"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+text = "„Hallo! Bereit, aus einem verwilderten Grundstück deinen ganz persönlichen Traumgarten zu zaubern? Wir begleiten dich Schritt für Schritt!“"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonRow" type="HBoxContainer" parent="CenterMargin/MainCard/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="BtnContinue" type="Button" parent="CenterMargin/MainCard/VBox/ButtonRow"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+focus_mode = 0
+text = "Garten fortsetzen"
+
+[node name="BtnCampaign" type="Button" parent="CenterMargin/MainCard/VBox/ButtonRow"]
+custom_minimum_size = Vector2(210, 50)
+layout_mode = 2
+focus_mode = 0
+text = "Kampagne starten"
+
+[node name="BtnSandbox" type="Button" parent="CenterMargin/MainCard/VBox/ButtonRow"]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+focus_mode = 0
+text = "Sandbox (Unbegrenzt)"
+
+[node name="ControlsHint" type="Label" parent="CenterMargin/MainCard/VBox"]
+layout_mode = 2
+text = "Steuerung: WASD / Rechtsklick-Ziehen = Kamera • Mausrad = Zoom • Q/E = Drehen • B = Bauen • P = Pflanzen • G = Gießen • F = Foto"
+horizontal_alignment = 1
+autowrap_mode = 3

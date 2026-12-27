@@ -1,7 +1,7 @@
 # hAI.BeetSchwestern – Godot-Web-Export + nginx
 # Stage 1: Projekt headless als HTML5 exportieren
 FROM debian:bookworm-slim AS export
-ARG GODOT_VERSION=4.5.1
+ARG GODOT_VERSION=4.5.2
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates wget unzip fontconfig libfontconfig1 \
     && rm -rf /var/lib/apt/lists/*

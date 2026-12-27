@@ -1,0 +1,6 @@
+# Godot
+game/.godot/
+*.translation
+# Export-Ausgaben
+build/
+/game/build/

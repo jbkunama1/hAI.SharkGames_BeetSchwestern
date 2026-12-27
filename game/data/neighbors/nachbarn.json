@@ -1,0 +1,241 @@
+{
+  "neighbors": [
+    {
+      "id": "herr_krause",
+      "name": "Herr Krause",
+      "role": "Grummeliger Rentner",
+      "personality": "Brummig nach außen, aber heimlich stolz auf jedes gepflegte Gemüsebeet in der Nachbarschaft.",
+      "accent_color": "#8C7A6B",
+      "favorite_plant": "tomate",
+      "wishlist": ["tomate", "kuerbis", "apfelkuchen"],
+      "trade_hearts": 3,
+      "trade": {
+        "give_product": "tomate",
+        "give_qty": 2,
+        "receive_product": "saatgut_tuechen",
+        "receive_qty": 1,
+        "label": "2× Strauchtomaten gegen 1× Alte-Sorten Saatguttütchen"
+      },
+      "max_reward_hearts": 5,
+      "max_reward": {
+        "id": "krause_erbstueck",
+        "title": "Krauses Preis-Saatgut & Vereins-Schatulle",
+        "description": "Ein seltenes Bündel alter Tomaten-Sorten (3× Alte-Sorten Saatgut) plus 180 € Nachbarschafts-Prämie!",
+        "reward_product": "saatgut_tuechen",
+        "reward_qty": 3,
+        "reward_money": 180,
+        "reward_reputation": 6.0
+      }
+    },
+    {
+      "id": "frau_oeztuerk",
+      "name": "Frau Öztürk",
+      "role": "Imkerin",
+      "personality": "Herzlich, naturverbunden und immer auf der Suche nach blühenden Bienenweiden für ihre Völker.",
+      "accent_color": "#D9A441",
+      "favorite_plant": "lavendel",
+      "wishlist": ["lavendel", "ringelblume", "sonnenblume"],
+      "trade_hearts": 3,
+      "trade": {
+        "give_product": "lavendel",
+        "give_qty": 2,
+        "receive_product": "bluetenhonig",
+        "receive_qty": 1,
+        "label": "2× Lavendelbündel gegen 1× Garten-Blütenhonig (Gold)"
+      },
+      "max_reward_hearts": 5,
+      "max_reward": {
+        "id": "oeztuerk_goldhonig",
+        "title": "Goldener Imker-Schatz",
+        "description": "Frau Öztürks feinster Sommerblüten-Vorrat (3× Gold-Blütenhonig) plus 160 € und +8 Ruf!",
+        "reward_product": "bluetenhonig",
+        "reward_qty": 3,
+        "reward_money": 160,
+        "reward_reputation": 8.0
+      }
+    },
+    {
+      "id": "mia",
+      "name": "Mia",
+      "role": "Kind, liebt Käfer",
+      "personality": "Neugierig, fröhlich und immer mit Lupe unterwegs – sie zählt Marienkäfer und liebt süße Beeren.",
+      "accent_color": "#E06D7A",
+      "favorite_plant": "erdbeere",
+      "wishlist": ["erdbeere", "sonnenblume", "tulpe"],
+      "trade_hearts": 3,
+      "trade": {
+        "give_product": "erdbeere",
+        "give_qty": 2,
+        "receive_product": "setzlinge",
+        "receive_qty": 2,
+        "label": "2× Gartenerdbeeren gegen 2× Kräftige Garten-Setzlinge"
+      },
+      "max_reward_hearts": 5,
+      "max_reward": {
+        "id": "mia_kaefer_schatz",
+        "title": "Mias Glückskäfer-Sammlung",
+        "description": "Mia schenkt dir ihre seltensten Garten-Setzlinge (3× Gold-Setzlinge) plus 150 € aus dem Sparschwein-Tausch und +6 Ruf!",
+        "reward_product": "setzlinge",
+        "reward_qty": 3,
+        "reward_money": 150,
+        "reward_reputation": 6.0
+      }
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas",
+      "role": "Koch",
+      "personality": "Kreativer Genussmensch aus dem Dorfgasthaus – schwört auf erntefrische Kräuter und aromatische Tomaten.",
+      "accent_color": "#5C9A6E",
+      "favorite_plant": "basilikum",
+      "wishlist": ["basilikum", "rosmarin", "tomate"],
+      "trade_hearts": 3,
+      "trade": {
+        "give_product": "basilikum",
+        "give_qty": 2,
+        "receive_product": "tomaten_chutney",
+        "receive_qty": 1,
+        "label": "2× Frisches Basilikum gegen 1× Gourmet-Chutney (Gold)"
+      },
+      "max_reward_hearts": 5,
+      "max_reward": {
+        "id": "jonas_kuechengeheimnis",
+        "title": "Jonas' Küchen-Spezialität",
+        "description": "Jonas teilt seine edelsten Vorräte (3× Gold-Kräutersalz) plus 200 € Küchen-Prämie und +7 Ruf!",
+        "reward_product": "kraeutersalz",
+        "reward_qty": 3,
+        "reward_money": 200,
+        "reward_reputation": 7.0
+      }
+    },
+    {
+      "id": "frau_weber",
+      "name": "Frau Weber",
+      "role": "Vorsitzende des Gartenvereins",
+      "personality": "Anspruchsvoll, organisiert und stets mit Klemmbrett unterwegs – ein Lob von ihr öffnet im Dorf alle Türen.",
+      "accent_color": "#9B6FA8",
+      "favorite_plant": "rose",
+      "wishlist": ["rose", "dahlie", "blumenstrauss"],
+      "trade_hearts": 3,
+      "trade": {
+        "give_product": "rose",
+        "give_qty": 2,
+        "receive_product": "rosenbouquet",
+        "receive_qty": 1,
+        "label": "2× Duftrosen gegen 1× Edles Rosenbouquet (Gold)"
+      },
+      "max_reward_hearts": 5,
+      "max_reward": {
+        "id": "weber_ehrennadel",
+        "title": "Goldene Ehrennadel des Gartenvereins",
+        "description": "Höchste Auszeichnung des Dorfes: 2× Edles Rosenbouquet (Gold), 250 € Preisgeld und +12 Ruf!",
+        "reward_product": "rosenbouquet",
+        "reward_qty": 2,
+        "reward_money": 250,
+        "reward_reputation": 12.0
+      }
+    }
+  ],
+  "pinnwand_templates": [
+    {
+      "id": "pw_krause_tomaten",
+      "neighbor_id": "herr_krause",
+      "title": "Frische Tomaten für die Brotzeit",
+      "product_id": "tomate",
+      "qty": 2,
+      "reward_money": 110,
+      "reward_hearts": 0.75,
+      "reward_reputation": 3.0
+    },
+    {
+      "id": "pw_krause_kuerbis",
+      "neighbor_id": "herr_krause",
+      "title": "Ein ordentlicher Suppenkürbis",
+      "product_id": "kuerbis",
+      "qty": 1,
+      "reward_money": 95,
+      "reward_hearts": 0.75,
+      "reward_reputation": 3.0
+    },
+    {
+      "id": "pw_oeztuerk_lavendel",
+      "neighbor_id": "frau_oeztuerk",
+      "title": "Duftender Lavendel fürs Bienenhaus",
+      "product_id": "lavendel",
+      "qty": 2,
+      "reward_money": 105,
+      "reward_hearts": 0.75,
+      "reward_reputation": 3.5
+    },
+    {
+      "id": "pw_oeztuerk_ringelblume",
+      "neighbor_id": "frau_oeztuerk",
+      "title": "Ringelblumen für Bienen-Salbe",
+      "product_id": "ringelblume",
+      "qty": 2,
+      "reward_money": 95,
+      "reward_hearts": 0.7,
+      "reward_reputation": 3.0
+    },
+    {
+      "id": "pw_mia_erdbeeren",
+      "neighbor_id": "mia",
+      "title": "Süße Erdbeeren für die Käfer-Pause",
+      "product_id": "erdbeere",
+      "qty": 2,
+      "reward_money": 100,
+      "reward_hearts": 0.8,
+      "reward_reputation": 2.5
+    },
+    {
+      "id": "pw_mia_sonnenblume",
+      "neighbor_id": "mia",
+      "title": "Große Sonnenblumen als Käfer-Aussicht",
+      "product_id": "sonnenblume",
+      "qty": 1,
+      "reward_money": 85,
+      "reward_hearts": 0.7,
+      "reward_reputation": 2.5
+    },
+    {
+      "id": "pw_jonas_basilikum",
+      "neighbor_id": "jonas",
+      "title": "Erntefrisches Basilikum fürs Pesto",
+      "product_id": "basilikum",
+      "qty": 2,
+      "reward_money": 95,
+      "reward_hearts": 0.75,
+      "reward_reputation": 3.5
+    },
+    {
+      "id": "pw_jonas_rosmarin",
+      "neighbor_id": "jonas",
+      "title": "Rosmarinzweige für Ofenkartoffeln",
+      "product_id": "rosmarin",
+      "qty": 2,
+      "reward_money": 105,
+      "reward_hearts": 0.75,
+      "reward_reputation": 3.5
+    },
+    {
+      "id": "pw_weber_rosen",
+      "neighbor_id": "frau_weber",
+      "title": "Duftrosen für das Vereinsheim",
+      "product_id": "rose",
+      "qty": 2,
+      "reward_money": 135,
+      "reward_hearts": 0.85,
+      "reward_reputation": 5.0
+    },
+    {
+      "id": "pw_weber_aepfel",
+      "neighbor_id": "frau_weber",
+      "title": "Gartenäpfel für die Vereinssitzung",
+      "product_id": "apfelbaum",
+      "qty": 2,
+      "reward_money": 125,
+      "reward_hearts": 0.75,
+      "reward_reputation": 4.5
+    }
+  ]
+}

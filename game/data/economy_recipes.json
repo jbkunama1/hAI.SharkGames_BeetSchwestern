@@ -1,0 +1,172 @@
+{
+  "recipes": [
+    {
+      "id": "rec_erdbeermarmelade",
+      "name": "Erdbeermarmelade kochen",
+      "station_id": "gartenkueche",
+      "inputs": { "erdbeere": 2 },
+      "output_product_id": "erdbeermarmelade",
+      "output_qty": 2,
+      "duration_hours": 6.0,
+      "unlock_level": 1,
+      "xp": 28,
+      "description": "Fruchtige, lange haltbare Erdbeermarmelade im Weckglas."
+    },
+    {
+      "id": "rec_tomaten_chutney",
+      "name": "Tomaten-Basilikum-Chutney",
+      "station_id": "gartenkueche",
+      "inputs": { "tomate": 1, "basilikum": 1 },
+      "output_product_id": "tomaten_chutney",
+      "output_qty": 1,
+      "duration_hours": 7.0,
+      "unlock_level": 1,
+      "xp": 32,
+      "description": "Würziges Chutney aus sonnengereiften Tomaten und Basilikum."
+    },
+    {
+      "id": "rec_apfelkuchen",
+      "name": "Omas Apfelkuchen backen",
+      "station_id": "gartenkueche",
+      "inputs": { "apfelbaum": 1, "freilandeier": 1 },
+      "output_product_id": "apfelkuchen",
+      "output_qty": 1,
+      "duration_hours": 8.0,
+      "unlock_level": 2,
+      "xp": 45,
+      "description": "Duftender Landhaus-Apfelkuchen – ein Bestseller im Hofladen!"
+    },
+    {
+      "id": "rec_kuerbis_chutney",
+      "name": "Hokkaido-Chutney einkochen",
+      "station_id": "gartenkueche",
+      "inputs": { "kuerbis": 1, "rosmarin": 1 },
+      "output_product_id": "kuerbissuppe_glas",
+      "output_qty": 1,
+      "duration_hours": 7.0,
+      "unlock_level": 2,
+      "xp": 38,
+      "description": "Herbstliche Delikatesse aus altem Hokkaido-Kürbis."
+    },
+    {
+      "id": "rec_kraeutertee",
+      "name": "Garten-Kräutertee trocknen",
+      "station_id": "kraeutertrockner",
+      "inputs": { "minze": 1, "salbei": 1 },
+      "output_product_id": "kraeutertee",
+      "output_qty": 2,
+      "duration_hours": 8.0,
+      "unlock_level": 1,
+      "xp": 26,
+      "description": "Schonend getrocknete Teemischung mit über 60 Tagen Haltbarkeit."
+    },
+    {
+      "id": "rec_kraeutersalz",
+      "name": "Mediterranes Kräutersalz",
+      "station_id": "kraeutertrockner",
+      "inputs": { "rosmarin": 1, "thymian": 1 },
+      "output_product_id": "kraeutersalz",
+      "output_qty": 2,
+      "duration_hours": 9.0,
+      "unlock_level": 2,
+      "xp": 30,
+      "description": "Aromatisches Kräutersalz – hält fast eine ganze Saison!"
+    },
+    {
+      "id": "rec_apfelsaft",
+      "name": "Naturtrüben Apfelsaft pressen",
+      "station_id": "saftpresse",
+      "inputs": { "apfelbaum": 1 },
+      "output_product_id": "apfelsaft",
+      "output_qty": 1,
+      "duration_hours": 5.0,
+      "unlock_level": 1,
+      "xp": 30,
+      "description": "Frisch gepresster Direktsaft aus eigenen Gartenäpfeln."
+    },
+    {
+      "id": "rec_tomatensaft",
+      "name": "Würzigen Tomatensaft pressen",
+      "station_id": "saftpresse",
+      "inputs": { "tomate": 2 },
+      "output_product_id": "tomatensaft",
+      "output_qty": 2,
+      "duration_hours": 5.0,
+      "unlock_level": 1,
+      "xp": 26,
+      "description": "Saftige Garten-Tomaten als haltbare Saftflasche."
+    },
+    {
+      "id": "rec_bluetenhonig",
+      "name": "Blütenhonig schleudern",
+      "station_id": "bienenstock",
+      "inputs": {},
+      "output_product_id": "bluetenhonig",
+      "output_qty": 1,
+      "duration_hours": 18.0,
+      "unlock_level": 1,
+      "xp": 34,
+      "description": "Deine Bienen sammeln Nektar im Garten – goldener Honig ohne Zutaten!"
+    },
+    {
+      "id": "rec_freilandeier",
+      "name": "Freilandeier einsammeln",
+      "station_id": "huehnerstall",
+      "inputs": {},
+      "output_product_id": "freilandeier",
+      "output_qty": 2,
+      "duration_hours": 14.0,
+      "unlock_level": 1,
+      "xp": 24,
+      "description": "Glückliche Gartenhühner legen täglich frische Eier (inkl. Futterkosten)."
+    },
+    {
+      "id": "rec_blumenstrauss",
+      "name": "Landhaus-Blumenstrauß binden",
+      "station_id": "bindetisch",
+      "inputs": { "lavendel": 1, "sonnenblume": 1 },
+      "output_product_id": "blumenstrauss",
+      "output_qty": 1,
+      "duration_hours": 4.0,
+      "unlock_level": 1,
+      "xp": 32,
+      "description": "Duftender Strauß aus Lavendel und Sonnenblume für Markt & Hofladen."
+    },
+    {
+      "id": "rec_rosenbouquet",
+      "name": "Edles Rosenbouquet binden",
+      "station_id": "bindetisch",
+      "inputs": { "rose": 1, "dahlie": 1 },
+      "output_product_id": "rosenbouquet",
+      "output_qty": 1,
+      "duration_hours": 5.0,
+      "unlock_level": 3,
+      "xp": 42,
+      "description": "Romantisches Premium-Bouquet mit hoher Nachfrage bei Besuchern."
+    },
+    {
+      "id": "rec_setzlinge",
+      "name": "Garten-Setzlinge vorziehen",
+      "station_id": "anzuchtbereich",
+      "inputs": { "tomate": 1 },
+      "output_product_id": "setzlinge",
+      "output_qty": 2,
+      "duration_hours": 10.0,
+      "unlock_level": 1,
+      "xp": 28,
+      "description": "Kräftige Jungpflanzen – im Frühling besonders begehrt!"
+    },
+    {
+      "id": "rec_saatgut",
+      "name": "Alte-Sorten Saatgut abfüllen",
+      "station_id": "anzuchtbereich",
+      "inputs": { "ringelblume": 1 },
+      "output_product_id": "saatgut_tuechen",
+      "output_qty": 2,
+      "duration_hours": 8.0,
+      "unlock_level": 2,
+      "xp": 34,
+      "description": "Samenfeste Raritäten-Tütchen mit Seltenheitsbonus."
+    }
+  ]
+}

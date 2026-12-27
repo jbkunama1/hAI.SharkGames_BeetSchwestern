@@ -1,0 +1,51 @@
+{
+  "max_simultaneous_sfx": 10,
+  "sounds": [
+    { "id": "click", "datei": "res://assets/audio/sfx_ui_click.wav", "fallback": "ui_click", "lautstaerke": 0.72, "variationen": { "pitch": 0.05, "vol": 0.05 }, "kategorie": "ui" },
+    { "id": "hover", "datei": "", "fallback": "ui_hover", "lautstaerke": 0.35, "variationen": { "pitch": 0.04, "vol": 0.04 }, "kategorie": "ui" },
+    { "id": "menu_open", "datei": "", "fallback": "ui_open", "lautstaerke": 0.65, "variationen": { "pitch": 0.03, "vol": 0.04 }, "kategorie": "ui" },
+    { "id": "menu_close", "datei": "", "fallback": "ui_close", "lautstaerke": 0.60, "variationen": { "pitch": 0.03, "vol": 0.04 }, "kategorie": "ui" },
+    { "id": "tab", "datei": "", "fallback": "ui_tab", "lautstaerke": 0.58, "variationen": { "pitch": 0.05, "vol": 0.04 }, "kategorie": "ui" },
+    { "id": "rotate", "datei": "", "fallback": "ui_rotate", "lautstaerke": 0.55, "variationen": { "pitch": 0.06, "vol": 0.05 }, "kategorie": "ui" },
+    { "id": "undo", "datei": "", "fallback": "ui_undo", "lautstaerke": 0.60, "variationen": { "pitch": 0.03, "vol": 0.04 }, "kategorie": "ui" },
+    { "id": "error", "datei": "", "fallback": "ui_error", "lautstaerke": 0.70, "variationen": { "pitch": 0.03, "vol": 0.03 }, "kategorie": "ui" },
+    { "id": "unlock", "datei": "", "fallback": "chime_unlock", "lautstaerke": 0.80, "variationen": { "pitch": 0.02, "vol": 0.03 }, "kategorie": "ui" },
+    { "id": "level_up", "datei": "", "fallback": "fanfare_level", "lautstaerke": 0.88, "variationen": { "pitch": 0.01, "vol": 0.02 }, "kategorie": "ui" },
+    { "id": "quest", "datei": "res://assets/audio/sfx_quest_done.wav", "fallback": "fanfare_quest", "lautstaerke": 0.88, "variationen": { "pitch": 0.02, "vol": 0.02 }, "kategorie": "ui" },
+    { "id": "money_in", "datei": "", "fallback": "coin_in", "lautstaerke": 0.78, "variationen": { "pitch": 0.05, "vol": 0.04 }, "kategorie": "ui" },
+    { "id": "money_out", "datei": "", "fallback": "coin_out", "lautstaerke": 0.65, "variationen": { "pitch": 0.05, "vol": 0.04 }, "kategorie": "ui" },
+
+    { "id": "place", "datei": "res://assets/audio/sfx_place.wav", "fallback": "mat_wood", "lautstaerke": 0.78, "variationen": { "pitch": 0.07, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "place_wood", "datei": "", "fallback": "mat_wood", "lautstaerke": 0.80, "variationen": { "pitch": 0.07, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "place_stone", "datei": "", "fallback": "mat_stone", "lautstaerke": 0.82, "variationen": { "pitch": 0.06, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "place_gravel", "datei": "", "fallback": "mat_gravel", "lautstaerke": 0.72, "variationen": { "pitch": 0.08, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "place_earth", "datei": "", "fallback": "mat_earth", "lautstaerke": 0.75, "variationen": { "pitch": 0.07, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "place_metal", "datei": "", "fallback": "mat_metal", "lautstaerke": 0.76, "variationen": { "pitch": 0.06, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "demolish", "datei": "", "fallback": "mat_demolish", "lautstaerke": 0.75, "variationen": { "pitch": 0.07, "vol": 0.05 }, "kategorie": "sfx" },
+
+    { "id": "plant", "datei": "res://assets/audio/sfx_plant.wav", "fallback": "garden_seed", "lautstaerke": 0.76, "variationen": { "pitch": 0.08, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "water", "datei": "res://assets/audio/sfx_water.wav", "fallback": "garden_water", "lautstaerke": 0.78, "variationen": { "pitch": 0.07, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "dig", "datei": "", "fallback": "mat_earth", "lautstaerke": 0.74, "variationen": { "pitch": 0.08, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "harvest", "datei": "res://assets/audio/sfx_harvest.wav", "fallback": "garden_harvest", "lautstaerke": 0.82, "variationen": { "pitch": 0.06, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "mow", "datei": "", "fallback": "garden_mow", "lautstaerke": 0.66, "variationen": { "pitch": 0.06, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "prune", "datei": "", "fallback": "garden_prune", "lautstaerke": 0.70, "variationen": { "pitch": 0.07, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "grow_pling", "datei": "", "fallback": "garden_pling", "lautstaerke": 0.62, "variationen": { "pitch": 0.08, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "shutter", "datei": "res://assets/audio/sfx_shutter.wav", "fallback": "ui_click", "lautstaerke": 0.80, "variationen": { "pitch": 0.02, "vol": 0.02 }, "kategorie": "sfx" },
+
+    { "id": "proc_cook", "datei": "", "fallback": "proc_cook", "lautstaerke": 0.70, "variationen": { "pitch": 0.06, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "proc_press", "datei": "", "fallback": "proc_press", "lautstaerke": 0.72, "variationen": { "pitch": 0.06, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "proc_dry", "datei": "", "fallback": "proc_dry", "lautstaerke": 0.65, "variationen": { "pitch": 0.06, "vol": 0.05 }, "kategorie": "sfx" },
+    { "id": "proc_done", "datei": "", "fallback": "proc_done", "lautstaerke": 0.82, "variationen": { "pitch": 0.03, "vol": 0.03 }, "kategorie": "sfx" },
+
+    { "id": "dog_woof", "datei": "res://assets/audio/sfx_dog_woof.wav", "fallback": "animal_dog", "lautstaerke": 0.76, "variationen": { "pitch": 0.08, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "bird_chirp", "datei": "res://assets/audio/sfx_bird_chirp.wav", "fallback": "animal_bird", "lautstaerke": 0.62, "variationen": { "pitch": 0.12, "vol": 0.08 }, "kategorie": "sfx" },
+    { "id": "chicken", "datei": "", "fallback": "animal_chicken", "lautstaerke": 0.68, "variationen": { "pitch": 0.10, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "bee", "datei": "", "fallback": "animal_bee", "lautstaerke": 0.50, "variationen": { "pitch": 0.08, "vol": 0.06 }, "kategorie": "sfx" },
+    { "id": "frog", "datei": "", "fallback": "animal_frog", "lautstaerke": 0.62, "variationen": { "pitch": 0.09, "vol": 0.06 }, "kategorie": "sfx" },
+
+    { "id": "voice_flora", "datei": "", "fallback": "voice_flora", "lautstaerke": 0.56, "variationen": { "pitch": 0.10, "vol": 0.05 }, "kategorie": "voice" },
+    { "id": "voice_rosa", "datei": "", "fallback": "voice_rosa", "lautstaerke": 0.56, "variationen": { "pitch": 0.08, "vol": 0.05 }, "kategorie": "voice" },
+    { "id": "jingle_flora", "datei": "", "fallback": "jingle_flora", "lautstaerke": 0.72, "variationen": { "pitch": 0.02, "vol": 0.03 }, "kategorie": "voice" },
+    { "id": "jingle_rosa", "datei": "", "fallback": "jingle_rosa", "lautstaerke": 0.72, "variationen": { "pitch": 0.02, "vol": 0.03 }, "kategorie": "voice" }
+  ]
+}

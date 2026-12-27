@@ -1,0 +1,113 @@
+{
+  "market_events": [
+    {
+      "id": "ev_kuerbis_hype",
+      "title": "Kürbis-Hype vor Halloween!",
+      "description": "Alle suchen Kürbisse und Herbst-Chutney – Preise stark erhöht!",
+      "season_hint": 2,
+      "affected_products": ["kuerbis", "kuerbissuppe_glas"],
+      "multiplier": 1.65,
+      "duration_weeks": 2
+    },
+    {
+      "id": "ev_erdbeer_fest",
+      "title": "Dorf-Erdbeerfest",
+      "description": "Erdbeeren und Erdbeermarmelade sind auf dem Wochenmarkt der Renner!",
+      "season_hint": 1,
+      "affected_products": ["erdbeere", "erdbeermarmelade"],
+      "multiplier": 1.50,
+      "duration_weeks": 2
+    },
+    {
+      "id": "ev_kraeuter_trend",
+      "title": "Kräuterküche im Trend",
+      "description": "Ein Kochmagazin lobt frische Kräuter, Tee und Kräutersalz.",
+      "season_hint": -1,
+      "affected_products": ["basilikum", "rosmarin", "minze", "thymian", "salbei", "kraeutertee", "kraeutersalz"],
+      "multiplier": 1.40,
+      "duration_weeks": 2
+    },
+    {
+      "id": "ev_honig_knappheit",
+      "title": "Regionale Honig-Knappheit",
+      "description": "Echter Gartenhonig erzielt Spitzenpreise auf dem Markt!",
+      "season_hint": -1,
+      "affected_products": ["bluetenhonig", "freilandeier"],
+      "multiplier": 1.55,
+      "duration_weeks": 2
+    },
+    {
+      "id": "ev_blumen_wochenende",
+      "title": "Großes Blumenfest",
+      "description": "Schnittblumen und gebundene Sträuße sind heiß begehrt.",
+      "season_hint": 0,
+      "affected_products": ["tulpe", "rose", "lavendel", "dahlie", "sonnenblume", "blumenstrauss", "rosenbouquet"],
+      "multiplier": 1.48,
+      "duration_weeks": 2
+    },
+    {
+      "id": "ev_apfel_erntedank",
+      "title": "Erntedank & Mostfest",
+      "description": "Äpfel, Apfelsaft und Apfelkuchen bringen festliche Spitzenpreise!",
+      "season_hint": 2,
+      "affected_products": ["apfelbaum", "apfelsaft", "apfelkuchen"],
+      "multiplier": 1.52,
+      "duration_weeks": 2
+    },
+    {
+      "id": "ev_tomaten_woche",
+      "title": "Italienische Tomatenwoche",
+      "description": "Tomaten, Tomatensaft und Chutney gehen weg wie warme Semmeln.",
+      "season_hint": 1,
+      "affected_products": ["tomate", "tomatensaft", "tomaten_chutney"],
+      "multiplier": 1.45,
+      "duration_weeks": 2
+    }
+  ],
+  "garden_shows": [
+    {
+      "id": "show_fruehling",
+      "season_index": 0,
+      "title": "Frühlings-Blütenschau",
+      "min_stars": 1.5,
+      "base_prize": 180,
+      "star_bonus_per_point": 75,
+      "reputation_gain": 6.0,
+      "xp_reward": 90,
+      "description": "Die Jury bewertet deine ersten Frühlingsbeete, Blüten und Gemütlichkeit."
+    },
+    {
+      "id": "show_sommer",
+      "season_index": 1,
+      "title": "Sommer-Traumgarten-Wettbewerb",
+      "min_stars": 2.2,
+      "base_prize": 240,
+      "star_bonus_per_point": 95,
+      "reputation_gain": 8.0,
+      "xp_reward": 120,
+      "description": "Große Sommerschau für Schau- und Nutzgärten mit regionaler Presse!"
+    },
+    {
+      "id": "show_herbst",
+      "season_index": 2,
+      "title": "Goldene Erntekrone",
+      "min_stars": 2.5,
+      "base_prize": 280,
+      "star_bonus_per_point": 110,
+      "reputation_gain": 9.0,
+      "xp_reward": 140,
+      "description": "Auszeichnung für reiche Ernte, Verarbeitungskunst und Herbst-Ästhetik."
+    },
+    {
+      "id": "show_winter",
+      "season_index": 3,
+      "title": "Winterlichter-Gartenschau",
+      "min_stars": 2.0,
+      "base_prize": 220,
+      "star_bonus_per_point": 85,
+      "reputation_gain": 7.0,
+      "xp_reward": 110,
+      "description": "Beleuchtung, Gartenstruktur und Wintercharme stehen im Mittelpunkt."
+    }
+  ]
+}

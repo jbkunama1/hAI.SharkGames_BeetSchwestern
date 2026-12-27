@@ -1,0 +1,70 @@
+{
+  "cafe_recipes": [
+    {
+      "id": "cafe_erdbeerkuchen",
+      "name": "Erdbeerkuchen",
+      "category": "Kuchen",
+      "ingredients": { "erdbeere": 2 },
+      "portions": 2,
+      "price": 26,
+      "season_bonus": "Sommer",
+      "accent_color": "#E26D7A",
+      "description": "Luftiger Biskuit mit frischen Gartenerdbeeren – der unangefochtene Liebling aller Café-Gäste."
+    },
+    {
+      "id": "cafe_limonade",
+      "name": "Garten-Limonade",
+      "category": "Getränk",
+      "ingredients": { "minze": 1, "apfelbaum": 1 },
+      "portions": 3,
+      "price": 16,
+      "season_bonus": "Sommer",
+      "accent_color": "#6BC48A",
+      "description": "Prickelnde Apfel-Minz-Limonade mit eiskalten Kräuterblättern aus dem eigenen Beet."
+    },
+    {
+      "id": "cafe_kraeutertee",
+      "name": "Kräutertee",
+      "category": "Getränk",
+      "ingredients": { "minze": 1, "thymian": 1 },
+      "portions": 3,
+      "price": 15,
+      "season_bonus": "Winter",
+      "accent_color": "#82AE7C",
+      "description": "Wohltuender Aufguss aus frischer Pfefferminze und Gartenthymian – wärmt an kühlen Tagen."
+    },
+    {
+      "id": "cafe_salat",
+      "name": "Bunter Gartensalat",
+      "category": "Herzhaft",
+      "ingredients": { "tomate": 1, "basilikum": 1 },
+      "portions": 2,
+      "price": 22,
+      "season_bonus": "Frühling",
+      "accent_color": "#D95D4E",
+      "description": "Sonnengereifte Strauchtomaten mit duftendem Basilikum – leicht, knackig und erntefrisch."
+    },
+    {
+      "id": "cafe_kuerbissuppe",
+      "name": "Kürbissuppe",
+      "category": "Herzhaft",
+      "ingredients": { "kuerbis": 1, "rosmarin": 1 },
+      "portions": 3,
+      "price": 24,
+      "season_bonus": "Herbst",
+      "accent_color": "#DF8238",
+      "description": "Samtige Hokkaido-Suppe mit feiner Rosmarin-Note – duftet über den ganzen Garten."
+    },
+    {
+      "id": "cafe_apfelsaft",
+      "name": "Frischer Apfelsaft",
+      "category": "Getränk",
+      "ingredients": { "apfelbaum": 2 },
+      "portions": 3,
+      "price": 18,
+      "season_bonus": "Herbst",
+      "accent_color": "#D8A644",
+      "description": "Naturtrüber Direktsaft aus eigenen Gartenäpfeln – herrlich fruchtig und beliebt bei Groß & Klein."
+    }
+  ]
+}

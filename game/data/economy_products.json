@@ -1,0 +1,294 @@
+{
+  "products": [
+    {
+      "id": "tomate",
+      "name": "Strauchtomaten",
+      "category": "Frischware",
+      "base_price": 42,
+      "shelf_life_days": 6,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.35, 0.80, 1.05, 1.55]
+    },
+    {
+      "id": "erdbeere",
+      "name": "Gartenerdbeeren",
+      "category": "Frischware",
+      "base_price": 46,
+      "shelf_life_days": 4,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.55, 0.72, 1.30, 1.70]
+    },
+    {
+      "id": "kuerbis",
+      "name": "Hokkaido-Kürbis",
+      "category": "Frischware",
+      "base_price": 58,
+      "shelf_life_days": 14,
+      "is_processed": false,
+      "is_heirloom": true,
+      "season_factors": [1.25, 1.05, 0.88, 1.20]
+    },
+    {
+      "id": "basilikum",
+      "name": "Frisches Basilikum",
+      "category": "Frischware",
+      "base_price": 28,
+      "shelf_life_days": 4,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.15, 0.85, 1.10, 1.45]
+    },
+    {
+      "id": "rosmarin",
+      "name": "Rosmarinzweige",
+      "category": "Frischware",
+      "base_price": 32,
+      "shelf_life_days": 7,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.05, 0.90, 1.05, 1.30]
+    },
+    {
+      "id": "minze",
+      "name": "Pfefferminze",
+      "category": "Frischware",
+      "base_price": 30,
+      "shelf_life_days": 5,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.10, 0.85, 1.05, 1.35]
+    },
+    {
+      "id": "thymian",
+      "name": "Gartenthymian",
+      "category": "Frischware",
+      "base_price": 32,
+      "shelf_life_days": 7,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.05, 0.90, 1.05, 1.25]
+    },
+    {
+      "id": "salbei",
+      "name": "Heilsalbei",
+      "category": "Frischware",
+      "base_price": 35,
+      "shelf_life_days": 7,
+      "is_processed": false,
+      "is_heirloom": true,
+      "season_factors": [1.05, 0.92, 1.15, 1.35]
+    },
+    {
+      "id": "lavendel",
+      "name": "Lavendelbündel",
+      "category": "Blumen",
+      "base_price": 34,
+      "shelf_life_days": 9,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.15, 0.85, 1.10, 1.30]
+    },
+    {
+      "id": "sonnenblume",
+      "name": "Sonnenblume",
+      "category": "Blumen",
+      "base_price": 32,
+      "shelf_life_days": 6,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.20, 0.82, 1.05, 1.40]
+    },
+    {
+      "id": "ringelblume",
+      "name": "Ringelblumen",
+      "category": "Blumen",
+      "base_price": 28,
+      "shelf_life_days": 6,
+      "is_processed": false,
+      "is_heirloom": true,
+      "season_factors": [1.05, 0.90, 1.05, 1.25]
+    },
+    {
+      "id": "tulpe",
+      "name": "Frühlingstulpen",
+      "category": "Blumen",
+      "base_price": 36,
+      "shelf_life_days": 5,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [0.85, 1.20, 1.30, 1.45]
+    },
+    {
+      "id": "rose",
+      "name": "Duftrosen",
+      "category": "Blumen",
+      "base_price": 52,
+      "shelf_life_days": 6,
+      "is_processed": false,
+      "is_heirloom": true,
+      "season_factors": [1.20, 0.90, 1.10, 1.50]
+    },
+    {
+      "id": "dahlie",
+      "name": "Prachtdahlien",
+      "category": "Blumen",
+      "base_price": 48,
+      "shelf_life_days": 6,
+      "is_processed": false,
+      "is_heirloom": false,
+      "season_factors": [1.30, 0.95, 0.85, 1.35]
+    },
+    {
+      "id": "apfelbaum",
+      "name": "Gartenäpfel",
+      "category": "Frischware",
+      "base_price": 88,
+      "shelf_life_days": 12,
+      "is_processed": false,
+      "is_heirloom": true,
+      "season_factors": [1.25, 1.10, 0.82, 1.15]
+    },
+    {
+      "id": "erdbeermarmelade",
+      "name": "Erdbeermarmelade",
+      "category": "Verarbeitet",
+      "base_price": 105,
+      "shelf_life_days": 40,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.05, 0.95, 1.05, 1.20]
+    },
+    {
+      "id": "tomaten_chutney",
+      "name": "Tomaten-Basilikum-Chutney",
+      "category": "Verarbeitet",
+      "base_price": 125,
+      "shelf_life_days": 45,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.05, 0.95, 1.10, 1.15]
+    },
+    {
+      "id": "apfelkuchen",
+      "name": "Omas Apfelkuchen",
+      "category": "Verarbeitet",
+      "base_price": 185,
+      "shelf_life_days": 14,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.00, 0.95, 1.20, 1.25]
+    },
+    {
+      "id": "kuerbissuppe_glas",
+      "name": "Hokkaido-Chutney im Glas",
+      "category": "Verarbeitet",
+      "base_price": 145,
+      "shelf_life_days": 40,
+      "is_processed": true,
+      "is_heirloom": true,
+      "season_factors": [1.00, 0.95, 1.30, 1.20]
+    },
+    {
+      "id": "kraeutertee",
+      "name": "Garten-Kräutertee",
+      "category": "Verarbeitet",
+      "base_price": 84,
+      "shelf_life_days": 60,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.00, 0.90, 1.15, 1.35]
+    },
+    {
+      "id": "kraeutersalz",
+      "name": "Mediterranes Kräutersalz",
+      "category": "Verarbeitet",
+      "base_price": 98,
+      "shelf_life_days": 90,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.00, 1.05, 1.05, 1.10]
+    },
+    {
+      "id": "apfelsaft",
+      "name": "Naturtrüber Apfelsaft",
+      "category": "Verarbeitet",
+      "base_price": 155,
+      "shelf_life_days": 35,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.05, 1.15, 0.95, 1.10]
+    },
+    {
+      "id": "tomatensaft",
+      "name": "Würziger Tomatensaft",
+      "category": "Verarbeitet",
+      "base_price": 96,
+      "shelf_life_days": 30,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.05, 1.15, 1.00, 1.05]
+    },
+    {
+      "id": "bluetenhonig",
+      "name": "Garten-Blütenhonig",
+      "category": "Verarbeitet",
+      "base_price": 110,
+      "shelf_life_days": 120,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.05, 1.00, 1.10, 1.25]
+    },
+    {
+      "id": "freilandeier",
+      "name": "Frische Freilandeier",
+      "category": "Verarbeitet",
+      "base_price": 62,
+      "shelf_life_days": 16,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.20, 0.95, 1.05, 1.15]
+    },
+    {
+      "id": "blumenstrauss",
+      "name": "Landhaus-Blumenstrauß",
+      "category": "Verarbeitet",
+      "base_price": 135,
+      "shelf_life_days": 12,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.25, 1.05, 1.00, 1.30]
+    },
+    {
+      "id": "rosenbouquet",
+      "name": "Edles Rosenbouquet",
+      "category": "Verarbeitet",
+      "base_price": 175,
+      "shelf_life_days": 12,
+      "is_processed": true,
+      "is_heirloom": true,
+      "season_factors": [1.25, 1.10, 1.05, 1.35]
+    },
+    {
+      "id": "setzlinge",
+      "name": "Kräftige Garten-Setzlinge",
+      "category": "Verarbeitet",
+      "base_price": 92,
+      "shelf_life_days": 20,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.40, 1.00, 0.85, 0.90]
+    },
+    {
+      "id": "saatgut_tuechen",
+      "name": "Alte-Sorten Saatguttütchen",
+      "category": "Verarbeitet",
+      "base_price": 118,
+      "shelf_life_days": 90,
+      "is_processed": true,
+      "is_heirloom": true,
+      "season_factors": [1.35, 1.00, 0.95, 1.10]
+    }
+  ]
+}
