@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hAI.BeetSchwestern – Mein Traumgarten</title>
+<meta name="description" content="BeetSchwestern: entspannte Garten-Aufbau- und Gestaltungssimulation im Browser – mit Flora und Rosa.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<style>
+  :root{
+    --bg1:#fdf6ec;--bg2:#e7f4e4;--ink:#2f3b2f;--muted:#5d6b5d;
+    --green:#5a9e6f;--rose:#d9788f;--sun:#f2c46d;
+    --glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.7);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 600px at 10% -10%,#fff3d6 0,transparent 60%),
+               radial-gradient(900px 600px at 110% 10%,#fbe1e7 0,transparent 55%),
+               linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+  nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.15rem;text-decoration:none}
+  .logo span{color:var(--green)}
+  .glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(60,80,60,.10)}
+  .hero{margin-top:28px;padding:48px 32px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:.2em 0;letter-spacing:-.02em}
+  .hero h1 .b{color:var(--green)} .hero h1 .s{color:var(--rose)}
+  .hero p{max-width:640px;margin:0 auto 26px;color:var(--muted);font-size:1.1rem}
+  .badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px 0 26px}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;
+    font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,80,60,.18)}
+  .primary{background:var(--green);color:#fff}
+  .ghost{background:rgba(255,255,255,.8);border:1px solid #d8e6d6}
+  h2{font-size:1.6rem;margin:48px 0 16px;text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{padding:22px}
+  .card .i{font-size:2rem}
+  .card h3{margin:.4em 0 .3em;font-size:1.1rem}
+  .card p{margin:0;color:var(--muted);font-size:.97rem}
+  .sisters{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .sister{padding:26px;display:flex;gap:18px;align-items:flex-start}
+  .avatar{flex:0 0 72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem}
+  .flora .avatar{background:linear-gradient(135deg,#cfe9cf,#8fc79c)}
+  .rosa .avatar{background:linear-gradient(135deg,#fbd9e1,#e69aab)}
+  .sister h3{margin:0 0 4px}
+  .sister p{margin:0;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.97rem}
+  td,th{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(90,110,90,.15)}
+  th{font-weight:700}
+  tr:last-child td{border-bottom:0}
+  code{background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;font-size:.92em}
+  pre{background:#2f3b2f;color:#eef5ec;padding:16px 18px;border-radius:14px;overflow:auto;font-size:.9rem}
+  .steps{padding:26px}
+  .steps ol{margin:0;padding-left:20px}
+  .steps li{margin:.4em 0}
+  footer{margin-top:56px;text-align:center;color:var(--muted);font-size:.9rem}
+  @media (max-width:560px){.hero{padding:36px 18px}.sister{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">🌱 hAI.<span>BeetSchwestern</span></a>
+    <a class="btn ghost" href="https://github.com/jbkunama1/hAI.SharkGames_BeetSchwestern">GitHub</a>
+  </nav>
+
+  <section class="hero glass">
+    <div style="font-size:3.2rem">🌻🏡🌿</div>
+    <h1><span class="b">Beet</span><span class="s">Schwestern</span></h1>
+    <p>Eine moderne, entspannte Garten-Aufbau- und Gestaltungssimulation. Verwandle ein verwildertes Grundstück Saison für Saison in deinen ganz persönlichen Traumgarten.</p>
+    <div class="badges">
+      <img alt="Godot 4.5" src="https://img.shields.io/badge/Godot-4.5-478CBF?logo=godotengine&logoColor=white">
+      <img alt="GDScript" src="https://img.shields.io/badge/GDScript-355570?logo=godotengine&logoColor=white">
+      <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white">
+      <img alt="Build" src="https://github.com/jbkunama1/hAI.SharkGames_BeetSchwestern/actions/workflows/docker.yml/badge.svg">
+      <img alt="hAI SharkGames" src="https://img.shields.io/badge/hAI-SharkGames-blue">
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="play/">▶️ Jetzt im Browser spielen</a>
+      <a class="btn ghost" href="#deployment">🐳 Selbst hosten</a>
+    </div>
+  </section>
+
+  <h2>🌼 Was dich erwartet</h2>
+  <div class="grid">
+    <div class="card glass"><div class="i">🏡</div><h3>Gartenausbau</h3><p>Wege, Terrassen, Teiche, Gartenhäuser, Möbel, Beleuchtung und Deko – gestalte frei nach deinem Stil.</p></div>
+    <div class="card glass"><div class="i">🥕</div><h3>Gärtnern</h3><p>Säen, gießen, ernten – mit Mischkultur, Fruchtfolge und echten Jahreszeiten.</p></div>
+    <div class="card glass"><div class="i">🌦️</div><h3>Lebendige Natur</h3><p>Wetter, Boden, Sonne und Schatten, dazu Bienen, Vögel und Nützlinge.</p></div>
+    <div class="card glass"><div class="i">💰</div><h3>Wirtschaft</h3><p>Wochenmarkt, Verarbeitung zu Marmelade &amp; Co., Gartenbesuche und eine klare Bilanz.</p></div>
+    <div class="card glass"><div class="i">🏘️</div><h3>Nachbarschaft</h3><p>Nette Nachbarn, Gartencafé und Feste im Lauf der Jahreszeiten.</p></div>
+    <div class="card glass"><div class="i">🔊</div><h3>Atmosphäre</h3><p>Entspannte Musik und Naturgeräusche, die sich mit Tageszeit und Wetter verändern.</p></div>
+  </div>
+
+  <h2>👭 Die BeetSchwestern</h2>
+  <div class="sisters">
+    <div class="sister flora glass"><div class="avatar">🌿</div><div><h3>Flora</h3><p>Die Pflanzen-Expertin. Sie erklärt Aussaat, Pflege und Mischkultur und vergibt Anbau-Aufträge.</p></div></div>
+    <div class="sister rosa glass"><div class="avatar">🌹</div><div><h3>Rosa</h3><p>Die Gestalterin. Sie gibt Tipps zu Stilen, Wegen und Beleuchtung und bewertet deinen Garten.</p></div></div>
+  </div>
+
+  <h2>🛠️ Technik</h2>
+  <div class="glass" style="padding:8px 8px">
+    <table>
+      <tr><th>Engine</th><td>Godot 4.5, GDScript, Renderer „GL Compatibility“</td></tr>
+      <tr><th>Daten</th><td>JSON-Dateien (Pflanzen, Objekte, Rezepte, Nachbarn …)</td></tr>
+      <tr><th>Spielstände</th><td>lokal im Browser</td></tr>
+      <tr><th>Auslieferung</th><td>HTML5-Web-Export über nginx, Docker-Image auf GHCR</td></tr>
+    </table>
+  </div>
+
+  <h2 id="deployment">🐳 Selbst hosten</h2>
+  <div class="steps glass">
+    <ol>
+      <li>In Portainer einen Stack <code>hai-beetschwestern</code> aus der <code>docker-compose.yml</code> anlegen.</li>
+      <li>Umgebungsvariablen setzen: <code>PORT=8090</code>, <code>IMAGE_TAG=latest</code>, <code>TZ=Europe/Berlin</code>.</li>
+      <li>Im Browser <code>http://&lt;server&gt;:8090</code> aufrufen.</li>
+    </ol>
+<pre>services:
+  beetschwestern:
+    image: ghcr.io/jbkunama1/hai-beetschwestern:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8090}:80"</pre>
+  </div>
+
+  <footer>🌱 hAI.BeetSchwestern · Teil von hAI.SharkGames · <a href="https://github.com/jbkunama1/hAI.SharkGames_BeetSchwestern">Quellcode auf GitHub</a></footer>
+</div>
+</body>
+</html>
