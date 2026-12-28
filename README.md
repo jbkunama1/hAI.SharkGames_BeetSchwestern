@@ -35,6 +35,7 @@ Aus einem verwilderten Grundstück wird Saison für Saison dein individueller Tr
 ├── PROMPT_SOUND.md         Optionaler Erweiterungsprompt Sound & Töne
 ├── PROMPT_NACHBARSCHAFT.md Optionaler Erweiterungsprompt Nachbarschaft, Café & Events
 ├── PROMPT_GRAFIK.md        Optionaler Erweiterungsprompt Gartengrafik-Upgrade
+├── PROMPT_MULTIPLAYER.md   Optionaler Erweiterungsprompt Mehrspieler (Stufe 1)
 ├── README.md
 ├── Dockerfile              Godot-Web-Export (headless) + nginx
 ├── docker-compose.yml      Portainer-Stack hai-beetschwestern
@@ -85,3 +86,4 @@ Die Entwicklung erfolgt über KI-Prompts:
 | 🔊 [`PROMPT_SOUND.md`](PROMPT_SOUND.md) | Optionale Erweiterung: UI-Töne, Garten- und Umgebungsgeräusche, Musik, Stimm-Laute von Flora & Rosa (prozedural, ohne Audiodateien lauffähig) |
 | 🏘️ [`PROMPT_NACHBARSCHAFT.md`](PROMPT_NACHBARSCHAFT.md) | Optionale Erweiterung in einer Ausbaustufe: 5 Nachbarn mit Herzen & Pinnwand, Gartencafé, 4 Jahreszeiten-Events (setzt Wirtschaft voraus) |
 | 🎨 [`PROMPT_GRAFIK.md`](PROMPT_GRAFIK.md) | Optionale Erweiterung: Gartengrafik-Upgrade nur für die 3D-Gartenszene (CC0-Modelle, Shader-Gras, Licht, Wasser, Post-Processing, Grafikstufen) – Menüs und UI bleiben unverändert |
+| 🌐 [`PROMPT_MULTIPLAYER.md`](PROMPT_MULTIPLAYER.md) | Optionale Erweiterung für Pillowfort: Mehrspieler Stufe 1 (asynchron) – Gärten besuchen, Herzen, Geschenke, Gartencodes, Bestenliste; dazu dauerhaftes Speichern auch außerhalb von Pillowfort |
