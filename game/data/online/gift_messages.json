@@ -1,0 +1,52 @@
+{
+	"messages": [
+		{
+			"message_id": "msg_01",
+			"text": "Was für ein wunderschöner Garten! Hier ist eine kleine Freude für dich."
+		},
+		{
+			"message_id": "msg_02",
+			"text": "Deine Beete sehen fantastisch aus – viel Spaß beim Weiterpflanzen!"
+		},
+		{
+			"message_id": "msg_03",
+			"text": "Ein kleiner Gruß aus meinem Traumgarten in deinen!"
+		},
+		{
+			"message_id": "msg_04",
+			"text": "So viel Liebe zum Detail! Lass es dir gut gehen."
+		},
+		{
+			"message_id": "msg_05",
+			"text": "Frisch aus meiner Ernte – vielleicht kannst du es gut gebrauchen!"
+		},
+		{
+			"message_id": "msg_06",
+			"text": "Flora und Rosa wären bestimmt genauso begeistert wie ich!"
+		},
+		{
+			"message_id": "msg_07",
+			"text": "Ein sonniger Gartengruß für noch mehr Blütenpracht!"
+		},
+		{
+			"message_id": "msg_08",
+			"text": "Dein Garten ist eine echte Inspiration – danke fürs Teilen!"
+		},
+		{
+			"message_id": "msg_09",
+			"text": "Hier kommt eine kleine Überraschung für deine nächste Saison."
+		},
+		{
+			"message_id": "msg_10",
+			"text": "So gemütlich hier! Ich komme bestimmt bald wieder vorbei."
+		},
+		{
+			"message_id": "msg_11",
+			"text": "Viel Erfolg beim Gärtnern und immer genug Regen zur rechten Zeit!"
+		},
+		{
+			"message_id": "msg_12",
+			"text": "Ein kleines Dankeschön für diesen herrlichen Gartenspaziergang!"
+		}
+	]
+}

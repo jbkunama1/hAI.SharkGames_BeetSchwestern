@@ -265,6 +265,35 @@
       ],
       "complete_speaker": "flora",
       "complete_dialogue": "Herzlichen Glückwunsch! Du hast dein Grundstück in eine blühende Naturgarten-Oase verwandelt – +450 €, +300 XP und +0,4 ★! Viel Freude beim Weitergestalten!"
+    },
+    {
+      "id": "q8_gartengrillabend",
+      "title": "Sommer-Grillabend an der Außenküche",
+      "giver": "beide",
+      "giver_label": "Flora & Rosa",
+      "prereqs": ["q1_traumbeet"],
+      "reward_money": 280,
+      "reward_xp": 180,
+      "star_boost": 0.25,
+      "unlock_label": "Grillmeister-Bonus (+0,25 ★)",
+      "steps": [
+        {
+          "id": "build_outdoor_kitchen",
+          "speaker": "rosa",
+          "short": "Baue eine Außenküche im Garten (B → Verarbeitung)",
+          "dialogue": "Was gibt es Schöneres als einen lauen Grillabend im eigenen Garten? Öffne den Bau-Modus (B), wähle unter „Verarbeitung“ die Außenküche und platziere sie neben deiner Sitzecke!",
+          "condition": { "type": "build", "targets": ["aussenkueche"], "count": 1 }
+        },
+        {
+          "id": "grill_first_dish",
+          "speaker": "flora",
+          "short": "Grille ein Gericht an der Außenküche (Klick auf Außenküche)",
+          "dialogue": "Herrlich, der Grill glüht schon! Klicke im Entdecken-Modus auf deine Außenküche (oder öffne Wirtschaft → Verarbeitung) und bereite mit deiner Ernte ein leckeres Grillgericht zu – z. B. Gegrilltes Gemüse oder Tomaten-Bruschetta!",
+          "condition": { "type": "grill", "count": 1 }
+        }
+      ],
+      "complete_speaker": "rosa",
+      "complete_dialogue": "Mmmmh, dieser Duft von frischem Kräuterbrot und gegrilltem Gemüse! Deine Außenküche ist das gemütliche Herzstück für unvergessliche Gartenabende – +280 €, +180 XP und +0,25 ★!"
     }
   ]
 }

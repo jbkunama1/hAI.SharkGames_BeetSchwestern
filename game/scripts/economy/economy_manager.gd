@@ -478,7 +478,7 @@ func start_recipe(tile_key: String, recipe_id: String, player_level: int, sandbo
 	})
 	st["jobs"] = jobs
 	var st_id: String = str(st.get("station_id", ""))
-	if st_id == "gartenkueche":
+	if st_id == "gartenkueche" or st_id == "aussenkueche":
 		pending_sfx.append("proc_cook")
 	elif st_id == "saftpresse":
 		pending_sfx.append("proc_press")
@@ -486,7 +486,15 @@ func start_recipe(tile_key: String, recipe_id: String, player_level: int, sandbo
 		pending_sfx.append("proc_dry")
 	else:
 		pending_sfx.append("place_wood")
-	return {"ok": true, "recipe_name": str(rdef.get("name", recipe_id))}
+	return {"ok": true, "recipe_name": str(rdef.get("name", recipe_id)), "station_id": st_id}
+
+
+func has_active_station_job(gx: int, gz: int) -> bool:
+	var key := "%d_%d" % [gx, gz]
+	if not stations.has(key):
+		return false
+	var jobs: Array = stations[key].get("jobs", [])
+	return not jobs.is_empty()
 
 
 func step_stations(hours_delta: float, sim: GardenSimulation) -> void:

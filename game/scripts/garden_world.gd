@@ -86,6 +86,7 @@ func _ready() -> void:
 	if animal_manager and animal_manager.has_method("initialize"):
 		animal_manager.initialize(self, sim, _perimeter_tree_positions)
 
+	_apply_pending_online_gift_deductions()
 	_start_auto_save()
 	_apply_mode("build" if not sim.sandbox_mode else "inspect")
 	hud.update_stats(sim)
@@ -93,6 +94,7 @@ func _ready() -> void:
 	hud.set_active_overlay("none")
 	hud.set_grid_snap_label(grid_snap)
 	_update_lighting_and_season()
+	_check_online_mailbox_on_start()
 
 
 func _exit_tree() -> void:
@@ -139,13 +141,13 @@ func _setup_render_pipeline() -> void:
 
 
 func _start_auto_save() -> void:
-	_unsub_auto_save = PillowfortStorage.on_auto_save(func(_reason: String) -> Dictionary:
+	_unsub_auto_save = SaveStore.on_auto_save(func(_reason: String) -> Dictionary:
 		return {"garden_save_v1": sim.to_save_dict()}
 	, {"intervalMs": 12000})
 
 
 func _load_garden_from_storage() -> void:
-	var res: Dictionary = await PillowfortStorage.get_value("garden_save_v1", null)
+	var res: Dictionary = await SaveStore.get_value("garden_save_v1", null)
 	if not is_inside_tree():
 		return
 	if bool(res.get("ok", false)) and res.get("data") is Dictionary:
@@ -273,6 +275,13 @@ func _connect_hud_signals() -> void:
 	hud.photo_mode_toggled.connect(func(en: bool) -> void: _set_photo_mode(en))
 	hud.photo_time_selected.connect(func(hr: float) -> void:
 		sim.day_time = hr
+		if _atmosphere:
+			_atmosphere.set_photo_lighting_preset("standard")
+		if _postfx:
+			_postfx.set_photo_lighting_preset("standard", sim.get_season_index())
+		if _particles:
+			_particles.set_photo_atmosphere_preset("standard")
+		hud.set_active_photo_lighting("standard")
 		_update_lighting_and_season()
 		hud.update_stats(sim)
 	)
@@ -281,6 +290,23 @@ func _connect_hud_signals() -> void:
 		_update_lighting_and_season()
 		hud.update_stats(sim)
 	)
+	hud.photo_lighting_selected.connect(func(preset_id: String) -> void:
+		if _atmosphere:
+			_atmosphere.set_photo_lighting_preset(preset_id)
+		if _postfx:
+			_postfx.set_photo_lighting_preset(preset_id, sim.get_season_index())
+		if _particles:
+			_particles.set_photo_atmosphere_preset(preset_id)
+		hud.set_active_photo_lighting(preset_id)
+		_update_lighting_and_season()
+	)
+	hud.photo_mist_toggled.connect(func(enabled: bool) -> void:
+		if _atmosphere:
+			_atmosphere.set_photo_mist_enabled(enabled)
+		_update_lighting_and_season()
+	)
+	hud.dog_call_requested.connect(func() -> void: _call_bello_to_camera())
+	hud.dog_treat_requested.connect(func() -> void: _give_bello_treat())
 	hud.photo_snapshot_requested.connect(func() -> void:
 		AudioManager.play_sfx("shutter", 0.02)
 		sim.notify_photo_taken()
@@ -310,10 +336,19 @@ func _connect_hud_signals() -> void:
 	hud.economy_changed.connect(func() -> void:
 		hud.update_stats(sim)
 		_rebuild_all_tile_visuals_if_needed()
+		_check_quest_feedback()
 	)
 	hud.jump_to_build_requested.connect(func(oid: String) -> void:
 		selected_object_id = oid
 		_apply_mode("build")
+	)
+	hud.visit_garden_requested.connect(func(gdata: Dictionary) -> void:
+		_start_garden_visit(gdata)
+	)
+	hud.gift_claimed_into_inventory.connect(func(item_id: String, amount: int) -> void:
+		sim.economy.add_to_inventory(item_id, amount, 1, true, false)
+		hud.update_stats(sim)
+		SaveStore.set_value("garden_save_v1", sim.to_save_dict())
 	)
 
 
@@ -322,8 +357,69 @@ func _rebuild_all_tile_visuals_if_needed() -> void:
 
 
 func _save_garden_now() -> void:
-	PillowfortStorage.set_value("garden_save_v1", sim.to_save_dict())
+	SaveStore.set_value("garden_save_v1", sim.to_save_dict())
 	hud.show_toast("Garten erfolgreich gespeichert!")
+
+
+func _apply_pending_online_gift_deductions() -> void:
+	if OnlineService.pending_gift_deductions.is_empty():
+		return
+	var deducted_any: bool = false
+	for entry in OnlineService.pending_gift_deductions:
+		if entry is Dictionary:
+			var iid: String = str((entry as Dictionary).get("item_id", ""))
+			var amt: int = maxi(1, int((entry as Dictionary).get("amount", 1)))
+			if iid != "":
+				var r: Dictionary = sim.economy.consume_stock(iid, amt)
+				if bool(r.get("ok", false)):
+					deducted_any = true
+	OnlineService.pending_gift_deductions.clear()
+	if deducted_any:
+		SaveStore.set_value("garden_save_v1", sim.to_save_dict())
+
+
+func _check_online_mailbox_on_start() -> void:
+	if not OnlineService.is_online or not OnlineService.has_identity():
+		return
+	var res: Dictionary = await OnlineService.get_gifts()
+	if not is_inside_tree():
+		return
+	if bool(res.get("ok", false)) and res.get("data") is Array:
+		var count: int = (res["data"] as Array).size()
+		if count > 0:
+			hud.show_toast("Du hast %d neue %s im Online-Briefkasten!" % [count, "Geschenke" if count > 1 else "Geschenk"])
+
+
+func _start_garden_visit(gdata: Dictionary) -> void:
+	await SaveStore.set_value("garden_save_v1", sim.to_save_dict())
+	if not is_inside_tree():
+		return
+	OnlineService.active_visit_garden = gdata.duplicate(true)
+	OnlineService.visit_inventory_snapshot = sim.economy.inventory.duplicate(true)
+	get_tree().change_scene_to_file("res://scenes/online/visit_garden.tscn")
+
+
+func _auto_publish_if_enabled() -> void:
+	if not OnlineService.is_online or not OnlineService.has_identity() or not OnlineService.auto_publish_daily:
+		return
+	var today: int = sim.get_total_days()
+	if today == OnlineService.last_auto_publish_day:
+		return
+	OnlineService.last_auto_publish_day = today
+	var snap: Dictionary = GardenSnapshot.export_snapshot(sim)
+	var preview_b64: String = GardenSnapshot.capture_preview_png_base64(get_viewport())
+	var res: Dictionary = await OnlineService.publish_garden(
+		OnlineService.garden_name,
+		sim.economy.dominant_style,
+		sim.garden_stars,
+		snap,
+		preview_b64,
+		today
+	)
+	if not is_inside_tree():
+		return
+	if bool(res.get("ok", false)):
+		hud.show_toast("Online-Garten automatisch aktualisiert (%s)" % OnlineService.published_garden_code)
 
 
 func _apply_mode(mode_name: String) -> void:
@@ -357,8 +453,39 @@ func _set_photo_mode(enabled: bool) -> void:
 		_saved_speed_before_pause = sim.time_speed
 		sim.time_speed = 0.0
 	else:
+		if _atmosphere:
+			_atmosphere.reset_photo_atmosphere()
+		if _postfx:
+			_postfx.set_photo_lighting_preset("standard", sim.get_season_index())
+		if _particles:
+			_particles.set_photo_atmosphere_preset("standard")
+		_update_lighting_and_season()
 		sim.time_speed = _saved_speed_before_pause if _saved_speed_before_pause > 0.0 else 1.0
 		hud.update_stats(sim)
+
+
+func _call_bello_to_camera() -> void:
+	if animal_manager == null or not animal_manager.has_method("call_dog_to"):
+		return
+	var focus_pos: Vector3 = camera_rig.target_pos if camera_rig != null else Vector3.ZERO
+	var res: Dictionary = animal_manager.call_dog_to(focus_pos)
+	if bool(res.get("ok", false)):
+		if bool(res.get("already_near", false)):
+			hud.show_toast("Bello ist schon ganz in deiner Nähe! Klicke ihn zum Streicheln an.")
+		else:
+			hud.show_toast("Du rufst Bello – er kommt schon angelaufen!")
+
+
+func _give_bello_treat() -> void:
+	if animal_manager == null or not animal_manager.has_method("give_dog_treat"):
+		return
+	var focus_pos: Vector3 = camera_rig.target_pos if camera_rig != null else Vector3.ZERO
+	var res: Dictionary = animal_manager.give_dog_treat(focus_pos)
+	if bool(res.get("ok", false)):
+		if bool(res.get("coming", false)):
+			hud.show_toast("Bello hat das Leckerli gerochen und flitzt herbei!")
+		else:
+			hud.show_toast("Bello freut sich riesig über das Leckerli! ♥")
 
 
 var _station_sfx_timer: float = 8.0
@@ -366,6 +493,8 @@ var _station_sfx_timer: float = 8.0
 
 func _process(delta: float) -> void:
 	sim.step(delta)
+	if sim.day_changed:
+		_auto_publish_if_enabled()
 
 	if not sim.dirty_tiles.is_empty():
 		for c in sim.dirty_tiles:
@@ -496,6 +625,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_N:
 					if not photo_mode:
 						hud.toggle_neighbors_modal()
+				KEY_O:
+					if not photo_mode:
+						hud.toggle_online_modal()
+				KEY_H:
+					if not photo_mode and not hud.is_any_modal_open():
+						_call_bello_to_camera()
 				KEY_F:
 					_set_photo_mode(not photo_mode)
 				KEY_B:
@@ -975,6 +1110,10 @@ func _refresh_tile_visual(gx: int, gz: int, pop_anim: bool) -> void:
 				var wp3d := AudioManager.create_spatial_water_player()
 				onode.add_child(wp3d)
 
+			# Warm grill ember glow & cozy rising smoke particles on Außenküche
+			if oid == "aussenkueche":
+				_attach_outdoor_kitchen_fx(onode)
+
 	# 3. Plant
 	var pid: String = str(tile["plant_id"])
 	if pid != "":
@@ -1006,6 +1145,46 @@ func _get_plant_y_offset(oid: String) -> float:
 		return 0.0
 	var odef: Dictionary = GameData.get_object(oid)
 	return float(odef.get("plant_y_offset", 0.0))
+
+
+func _attach_outdoor_kitchen_fx(kitchen_node: Node3D) -> void:
+	# Soft warm grill ember light above the right-side grate
+	var grill_light := OmniLight3D.new()
+	grill_light.name = "GrillEmberLight"
+	grill_light.light_color = Color(1.0, 0.56, 0.24)
+	grill_light.light_energy = 0.65
+	grill_light.omni_range = 2.6
+	grill_light.position = Vector3(0.22, 0.78, 0.0)
+	kitchen_node.add_child(grill_light)
+
+	# Cozy rising grill smoke wisps
+	var smoke := CPUParticles3D.new()
+	smoke.name = "GrillSmoke"
+	smoke.position = Vector3(0.22, 0.68, 0.0)
+	smoke.amount = 14
+	smoke.lifetime = 2.1
+	smoke.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	smoke.emission_box_extents = Vector3(0.13, 0.02, 0.13)
+	smoke.direction = Vector3(0.10, 1.0, 0.05)
+	smoke.spread = 18.0
+	smoke.initial_velocity_min = 0.28
+	smoke.initial_velocity_max = 0.55
+	smoke.gravity = Vector3(0.04, 0.08, 0.0)
+	smoke.scale_amount_min = 0.55
+	smoke.scale_amount_max = 1.35
+	var sph := SphereMesh.new()
+	sph.radius = 0.055
+	sph.height = 0.11
+	sph.radial_segments = 6
+	sph.rings = 4
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color(0.95, 0.93, 0.90, 0.36)
+	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sph.material = smat
+	smoke.mesh = sph
+	smoke.emitting = true
+	kitchen_node.add_child(smoke)
 
 
 func _pop_in(node: Node3D) -> void:

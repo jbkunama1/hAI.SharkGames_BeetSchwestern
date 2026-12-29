@@ -13,7 +13,11 @@ signal photo_mode_toggled(enabled: bool)
 signal photo_time_selected(hour: float)
 signal photo_weather_selected(weather_name: String)
 signal photo_filter_selected(filter_name: String)
+signal photo_lighting_selected(preset_id: String)
+signal photo_mist_toggled(enabled: bool)
 signal photo_snapshot_requested()
+signal dog_call_requested()
+signal dog_treat_requested()
 signal tutorial_skip_requested()
 signal quest_selected(quest_id: String)
 signal quest_cycle_requested(dir: int)
@@ -21,6 +25,8 @@ signal save_requested()
 signal menu_requested()
 signal economy_changed()
 signal jump_to_build_requested(object_id: String)
+signal visit_garden_requested(garden_data: Dictionary)
+signal gift_claimed_into_inventory(item_id: String, amount: int)
 
 var _root: Control
 var _normal_hud: Control
@@ -33,6 +39,7 @@ var _quest_modal_list: VBoxContainer
 var _economy_ui: EconomyUI
 var _neighbors_ui: NeighborsUI
 var _audio_settings_ui: AudioSettingsUI
+var _online_hub_ui: OnlineHubUI
 var _last_sim: GardenSimulation
 
 # Top bar refs
@@ -46,6 +53,7 @@ var _btn_speeds: Dictionary = {}
 var _btn_mute: Button
 var _btn_economy: Button
 var _btn_neighbors: Button
+var _btn_online: Button
 
 # Companion card refs
 var _companion_card: PanelContainer
@@ -69,6 +77,11 @@ var _typewriter_accum: float = 0.0
 var _overlay_btns: Dictionary = {}
 var _tool_btns: Dictionary = {}
 var _btn_grid_snap: Button
+
+# Photo Mode atmospheric lighting refs
+var _photo_lighting_btns: Dictionary = {}
+var _btn_photo_mist: Button
+var _photo_mist_on: bool = false
 
 # Bottom dock refs
 var _tab_btns: Dictionary = {}
@@ -101,6 +114,9 @@ func _ready() -> void:
 	_load_textures()
 	_build_ui()
 	AudioManager.settings_changed.connect(_sync_mute_btn)
+	OnlineService.online_status_changed.connect(func(_ok: bool) -> void: _sync_online_btn())
+	OnlineService.unread_gifts_changed.connect(func(_c: int) -> void: _sync_online_btn())
+	_sync_online_btn()
 
 
 func _process(delta: float) -> void:
@@ -174,6 +190,20 @@ func _build_ui() -> void:
 
 	_audio_settings_ui = AudioSettingsUI.new()
 	_normal_hud.add_child(_audio_settings_ui)
+
+	var online_scene: PackedScene = load("res://scenes/online/online_hub.tscn")
+	if online_scene != null:
+		_online_hub_ui = online_scene.instantiate() as OnlineHubUI
+	else:
+		_online_hub_ui = OnlineHubUI.new()
+	_online_hub_ui.visit_garden_requested.connect(func(gdata: Dictionary) -> void: visit_garden_requested.emit(gdata))
+	_online_hub_ui.gift_claimed_into_inventory.connect(func(iid: String, amt: int) -> void: gift_claimed_into_inventory.emit(iid, amt))
+	_online_hub_ui.toast_requested.connect(func(msg: String) -> void: show_toast(msg))
+	_online_hub_ui.modal_visibility_changed.connect(func(is_open: bool) -> void:
+		if is_open:
+			PillowfortGamepad.clear_controls()
+	)
+	_normal_hud.add_child(_online_hub_ui)
 
 	# White camera flash overlay
 	_flash_rect = ColorRect.new()
@@ -552,6 +582,47 @@ func _build_right_toolbar() -> void:
 		ov_grid.add_child(bo)
 		_overlay_btns[key_o] = bo
 
+	# Bello Companion Card (docked cleanly beside the right toolbar, clear of bottom info bar)
+	var dog_panel := PanelContainer.new()
+	dog_panel.anchor_left = 1.0
+	dog_panel.anchor_right = 1.0
+	dog_panel.anchor_top = 0.0
+	dog_panel.anchor_bottom = 0.0
+	dog_panel.offset_left = -318
+	dog_panel.offset_right = -166
+	dog_panel.offset_top = 72
+	dog_panel.offset_bottom = 136
+	dog_panel.add_theme_stylebox_override("panel", GameData.make_glass_style(Color(0.99, 0.96, 0.92, 0.88), Color(0.86, 0.68, 0.56, 0.94), 14, 2, 8, 6))
+	_normal_hud.add_child(dog_panel)
+
+	var dog_v := VBoxContainer.new()
+	dog_v.add_theme_constant_override("separation", 4)
+	dog_panel.add_child(dog_v)
+
+	var dog_hdr := Label.new()
+	dog_hdr.text = "Gartenhund Bello"
+	dog_hdr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dog_hdr.add_theme_font_override("font", GameData.display_font)
+	dog_hdr.add_theme_font_size_override("font_size", 13)
+	dog_hdr.add_theme_color_override("font_color", Color(0.56, 0.34, 0.22))
+	dog_v.add_child(dog_hdr)
+
+	var dog_row := HBoxContainer.new()
+	dog_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	dog_row.add_theme_constant_override("separation", 4)
+	var btn_call_dog := _make_btn("Rufen (H)", Vector2(68, 26), "Bello zu deinem aktuellen Kamerablick rufen (Taste H)")
+	btn_call_dog.add_theme_font_size_override("font_size", 11)
+	btn_call_dog.add_theme_stylebox_override("normal", GameData.make_glass_style(Color(0.96, 0.90, 0.82, 0.95), Color(0.80, 0.58, 0.42, 0.95), 10, 2, 6, 3))
+	btn_call_dog.pressed.connect(func() -> void: dog_call_requested.emit())
+	dog_row.add_child(btn_call_dog)
+
+	var btn_treat := _make_btn("Leckerli", Vector2(58, 26), "Bello ein kleines Leckerli geben – er freut sich riesig!")
+	btn_treat.add_theme_font_size_override("font_size", 11)
+	btn_treat.add_theme_stylebox_override("normal", GameData.make_glass_style(Color(0.98, 0.88, 0.88, 0.95), Color(0.84, 0.52, 0.54, 0.95), 10, 2, 6, 3))
+	btn_treat.pressed.connect(func() -> void: dog_treat_requested.emit())
+	dog_row.add_child(btn_treat)
+	dog_v.add_child(dog_row)
+
 
 func _build_bottom_dock() -> void:
 	var margin := MarginContainer.new()
@@ -597,6 +668,13 @@ func _build_bottom_dock() -> void:
 	_btn_neighbors.add_theme_stylebox_override("normal", GameData.make_glass_style(Color(0.96, 0.86, 0.82, 0.95), Color(0.78, 0.48, 0.42, 1.0), 12, 2, 10, 6))
 	_btn_neighbors.pressed.connect(func() -> void: toggle_neighbors_modal())
 	tab_row.add_child(_btn_neighbors)
+
+	_btn_online = _make_btn("Online (O)", Vector2(106, 36), OnlineService.OFFLINE_HINT)
+	_btn_online.add_theme_font_override("font", GameData.display_font)
+	_btn_online.add_theme_font_size_override("font_size", 14)
+	_btn_online.add_theme_stylebox_override("normal", GameData.make_glass_style(Color(0.86, 0.94, 0.95, 0.95), Color(0.44, 0.68, 0.72, 1.0), 12, 2, 10, 6))
+	_btn_online.pressed.connect(func() -> void: toggle_online_modal())
+	tab_row.add_child(_btn_online)
 
 	var btn_lex := _make_btn("Lexikon", Vector2(88, 36), "Wissen zu allen Pflanzen & Objekten")
 	btn_lex.add_theme_font_override("font", GameData.display_font)
@@ -751,6 +829,41 @@ func _build_photo_hud() -> void:
 		var w_str: String = wn
 		bw.pressed.connect(func() -> void: photo_weather_selected.emit(w_str))
 		row1.add_child(bw)
+
+	var row_atmo := HBoxContainer.new()
+	row_atmo.alignment = BoxContainer.ALIGNMENT_CENTER
+	row_atmo.add_theme_constant_override("separation", 6)
+	vbox.add_child(row_atmo)
+
+	var l_atmo := Label.new()
+	l_atmo.text = "Lichtstimmung:"
+	row_atmo.add_child(l_atmo)
+	var presets := [
+		["Standard", "standard", "Normales Gartenlicht"],
+		["Goldene Abendsonne", "goldene_abendsonne", "Warmes tiefstehendes Abendlicht & sanfter Goldschimmer"],
+		["Morgentau", "morgentau", "Zartes Pastell-Morgenlicht mit frischem Tau-Dunst"],
+		["Sternenklar", "sternenklar", "Mondschein, leuchtende Gartenlaternen & Glühwürmchen"],
+		["Pastelltraum", "pastelltraum", "Sanftes rosig-warmes Märchenlicht"],
+	]
+	for p_info in presets:
+		var p_lbl: String = p_info[0]
+		var p_id: String = p_info[1]
+		var p_tip: String = p_info[2]
+		var bp := _make_btn(p_lbl, Vector2(0, 30), p_tip)
+		bp.add_theme_font_size_override("font_size", 12)
+		bp.pressed.connect(func() -> void: photo_lighting_selected.emit(p_id))
+		row_atmo.add_child(bp)
+		_photo_lighting_btns[p_id] = bp
+
+	_btn_photo_mist = _make_btn("Leichter Nebel: Aus", Vector2(142, 30), "Sanften Morgen- oder Abendnebel im Garten ein-/ausschalten")
+	_btn_photo_mist.add_theme_font_size_override("font_size", 12)
+	_btn_photo_mist.pressed.connect(func() -> void:
+		_photo_mist_on = not _photo_mist_on
+		_sync_photo_mist_btn()
+		photo_mist_toggled.emit(_photo_mist_on)
+	)
+	row_atmo.add_child(_btn_photo_mist)
+	set_active_photo_lighting("standard")
 
 	var row2 := HBoxContainer.new()
 	row2.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1011,6 +1124,8 @@ func _close_other_modals(except_name: String) -> void:
 		_neighbors_ui.visible = false
 	if except_name != "audio" and _audio_settings_ui:
 		_audio_settings_ui.visible = false
+	if except_name != "online" and _online_hub_ui:
+		_online_hub_ui.visible = false
 
 
 func _sync_mute_btn() -> void:
@@ -1025,6 +1140,22 @@ func _sync_mute_btn() -> void:
 	else:
 		_btn_mute.text = "Audio"
 		_btn_mute.modulate = Color(1, 1, 1)
+
+
+func _sync_online_btn() -> void:
+	if _btn_online == null:
+		return
+	if not OnlineService.is_online:
+		_btn_online.disabled = true
+		_btn_online.text = "Online (O)"
+		_btn_online.tooltip_text = OnlineService.OFFLINE_HINT
+	else:
+		_btn_online.disabled = false
+		if OnlineService.unread_gift_count > 0:
+			_btn_online.text = "Online (%d)" % OnlineService.unread_gift_count
+		else:
+			_btn_online.text = "Online (O)"
+		_btn_online.tooltip_text = "Gärten entdecken, deinen Garten teilen, Briefkasten & Bestenliste (Taste O)"
 
 
 func toggle_economy_modal(tab_key: String = "") -> void:
@@ -1047,12 +1178,26 @@ func toggle_neighbors_modal(tab_key: String = "") -> void:
 		_neighbors_ui.open_tab(_last_sim, tab_key)
 
 
+func toggle_online_modal(tab_key: String = "") -> void:
+	if not OnlineService.is_online:
+		show_toast(OnlineService.OFFLINE_HINT)
+		return
+	if _online_hub_ui == null:
+		return
+	if _online_hub_ui.visible and tab_key == "":
+		_online_hub_ui.toggle_modal(_last_sim)
+	else:
+		_close_other_modals("online")
+		_online_hub_ui.open_tab(_last_sim, tab_key)
+
+
 func is_any_modal_open() -> bool:
 	return (_lexikon_modal and _lexikon_modal.visible) \
 		or (_quest_modal and _quest_modal.visible) \
 		or (_economy_ui and _economy_ui.visible) \
 		or (_neighbors_ui and _neighbors_ui.visible) \
-		or (_audio_settings_ui and _audio_settings_ui.visible)
+		or (_audio_settings_ui and _audio_settings_ui.visible) \
+		or (_online_hub_ui and _online_hub_ui.visible)
 
 
 func close_all_modals() -> void:
@@ -1402,6 +1547,23 @@ func set_photo_mode_ui(enabled: bool) -> void:
 	_photo_hud.visible = enabled
 	if not enabled:
 		apply_photo_filter("Normal")
+		set_active_photo_lighting("standard")
+		_photo_mist_on = false
+		_sync_photo_mist_btn()
+
+
+func set_active_photo_lighting(preset_id: String) -> void:
+	for k in _photo_lighting_btns.keys():
+		var b: Button = _photo_lighting_btns[k]
+		if is_instance_valid(b):
+			b.modulate = Color(1.0, 0.90, 0.68) if k == preset_id else Color(1, 1, 1)
+
+
+func _sync_photo_mist_btn() -> void:
+	if _btn_photo_mist == null:
+		return
+	_btn_photo_mist.text = "Leichter Nebel: An" if _photo_mist_on else "Leichter Nebel: Aus"
+	_btn_photo_mist.modulate = Color(0.80, 0.96, 1.0) if _photo_mist_on else Color(1, 1, 1)
 
 
 func apply_photo_filter(filter_name: String) -> void:

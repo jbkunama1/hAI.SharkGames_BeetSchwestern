@@ -771,6 +771,10 @@ func notify_photo_taken() -> void:
 	_check_quest_trigger("photo", "snapshot", {"stars": garden_stars})
 
 
+func notify_grill_started(recipe_id: String) -> void:
+	_check_quest_trigger("grill", recipe_id)
+
+
 func _are_prereqs_met(q: Dictionary) -> bool:
 	var prereqs: Array = q.get("prereqs", [])
 	for pr in prereqs:

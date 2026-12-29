@@ -217,6 +217,16 @@
       "terrain_paint": "path",
       "wind_strength": 0.0
     },
+    "aussenkueche": {
+      "datei": "res://assets/models/outdoor_kitchen.glb",
+      "skalierung": [1.0, 1.0, 1.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "varianten": [],
+      "lod": { "near": 22.0, "far": 58.0 },
+      "fallback_type": "wood_house",
+      "terrain_paint": "gravel",
+      "wind_strength": 0.0
+    },
     "kraeutertrockner": {
       "datei": "res://assets/models/station_herb_dryer.glb",
       "skalierung": [1.0, 1.0, 1.0],

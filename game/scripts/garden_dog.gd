@@ -2,12 +2,13 @@ extends Node3D
 ## Cozy low-poly pastel garden dog that roams paths & lawn, rests, wags its tail, and reacts to the player.
 
 signal reacted(world_pos: Vector3, text: String)
+signal hearts_requested(world_pos: Vector3, count: int, warm_gold: bool)
 
-enum State { WALKING, SNIFFING, SITTING, HAPPY }
+enum State { WALKING, SNIFFING, SITTING, HAPPY, PERKED }
 
 @export var dog_name: String = "Bello"
 @export var walk_speed: float = 1.45
-@export var trot_speed: float = 2.15
+@export var trot_speed: float = 2.45
 @export var model_scale: float = 1.25
 
 var manager: Node = null
@@ -16,7 +17,10 @@ var _state_timer: float = 2.0
 var _path: Array[Vector3] = []
 var _path_idx: int = 0
 var _is_trotting: bool = false
+var _is_called: bool = false
+var _pending_treat_on_arrival: bool = false
 var _arrival_bubble: String = ""
+var _pet_count: int = 0
 
 # Animation phases
 var _walk_phase: float = 0.0
@@ -36,12 +40,31 @@ var _leg_bl: Node3D
 var _leg_br: Node3D
 var _body_base_y: float = 0.24
 
-const HAPPY_BUBBLES: Array[String] = [
-	"Wuff! ♥",
-	"Hallo! ♥",
-	"Gemütlich hier!",
-	"Spielzeit? ♥",
-	"Wuff wuff! ★",
+const PET_BUBBLES: Array[String] = [
+	"Wuff! Das tut gut! ♥",
+	"Mehr kraulen! ♥",
+	"Bello liebt dich! ♥",
+	"Glücklicher Wuff! ♥",
+	"Oh ja, hinterm Ohr! ♥",
+]
+
+const CALL_START_BUBBLES: Array[String] = [
+	"Wuff! Komme schon! ★",
+	"Bin unterwegs! ♥",
+	"Schon auf dem Weg!",
+]
+
+const CALL_ARRIVE_BUBBLES: Array[String] = [
+	"Hier bin ich! ♥",
+	"Wuff! Streichelst du mich? ♥",
+	"Hallo! Was machen wir? ★",
+]
+
+const TREAT_BUBBLES: Array[String] = [
+	"Mjam! Leckerli! ♥",
+	"Knusprig! Danke! ★",
+	"Mein Lieblingskeks! ♥",
+	"Wuff wuff! Lecker! ♥",
 ]
 
 
@@ -81,6 +104,10 @@ func _find_node_by_name(root: Node, target_name: String) -> Node:
 	return null
 
 
+func is_actively_responding() -> bool:
+	return state == State.HAPPY or state == State.PERKED or _is_called
+
+
 func step(sim_delta: float) -> void:
 	if sim_delta <= 0.0:
 		return
@@ -95,6 +122,23 @@ func step(sim_delta: float) -> void:
 			state = State.WALKING
 
 	match state:
+		State.PERKED:
+			_happy_phase += sim_delta * 3.0
+			_state_timer -= sim_delta
+			if _path_idx < _path.size():
+				var first_wp: Vector3 = _path[_path_idx]
+				var to_wp := Vector3(first_wp.x - position.x, 0.0, first_wp.z - position.z)
+				if to_wp.length_squared() > 0.01:
+					var yaw := atan2(to_wp.x, to_wp.z)
+					rotation.y = lerp_angle(rotation.y, yaw, clampf(sim_delta * 10.0, 0.0, 1.0))
+			if _state_timer <= 0.0:
+				_happy_phase = 0.0
+				if _path_idx < _path.size():
+					state = State.WALKING
+				else:
+					_is_called = false
+					state = State.HAPPY
+					_state_timer = 1.4
 		State.WALKING:
 			_step_walking(sim_delta)
 		State.SNIFFING:
@@ -110,7 +154,7 @@ func step(sim_delta: float) -> void:
 			if _state_timer <= 0.0:
 				_pick_next_wander()
 		State.HAPPY:
-			_happy_phase += sim_delta * 2.4
+			_happy_phase += sim_delta * 2.6
 			_state_timer -= sim_delta
 			if _state_timer <= 0.0:
 				_happy_phase = 0.0
@@ -118,7 +162,7 @@ func step(sim_delta: float) -> void:
 					state = State.WALKING
 				else:
 					state = State.SITTING
-					_state_timer = randf_range(2.5, 4.5)
+					_state_timer = randf_range(3.0, 5.2)
 
 	_update_animation(sim_delta)
 
@@ -126,12 +170,21 @@ func step(sim_delta: float) -> void:
 func _step_walking(sim_delta: float) -> void:
 	if _path_idx >= _path.size():
 		_is_trotting = false
+		var was_called := _is_called
+		_is_called = false
+		if _pending_treat_on_arrival:
+			_pending_treat_on_arrival = false
+			give_treat()
+			return
 		if _arrival_bubble != "":
-			reacted.emit(global_position + Vector3(0.0, 0.72, 0.0), _arrival_bubble)
+			reacted.emit(global_position + Vector3(0.0, 0.78, 0.0), _arrival_bubble)
 			_arrival_bubble = ""
 			state = State.HAPPY
 			_happy_phase = 0.0
-			_state_timer = 1.15
+			_state_timer = 1.55 if was_called else 1.2
+			if was_called:
+				AudioManager.play_sfx("dog_woof", 0.08)
+				hearts_requested.emit(global_position + Vector3(0.0, 0.56, 0.0), 7, false)
 		elif randf() < 0.45:
 			state = State.SITTING
 			_state_timer = randf_range(4.0, 7.5)
@@ -146,6 +199,8 @@ func _step_walking(sim_delta: float) -> void:
 		if not bool(manager.is_world_pos_dog_walkable(target)):
 			_path.clear()
 			_path_idx = 0
+			_is_called = false
+			_pending_treat_on_arrival = false
 			_pick_next_wander()
 			return
 
@@ -168,7 +223,7 @@ func _step_walking(sim_delta: float) -> void:
 	# Keep strictly inside the garden border
 	position.x = clampf(position.x, -9.35, 9.35)
 	position.z = clampf(position.z, -7.35, 7.35)
-	_walk_phase += sim_delta * (11.5 if _is_trotting else 8.2)
+	_walk_phase += sim_delta * (12.2 if _is_trotting else 8.2)
 
 
 func _pick_next_wander() -> void:
@@ -181,6 +236,7 @@ func _pick_next_wander() -> void:
 		_path = new_path
 		_path_idx = 0
 		_is_trotting = false
+		_is_called = false
 		_arrival_bubble = ""
 		state = State.WALKING
 	else:
@@ -194,34 +250,71 @@ func command_investigate(path: Array[Vector3], bubble_text: String = "") -> void
 	_path = path
 	_path_idx = 0
 	_is_trotting = true
+	_is_called = false
+	_pending_treat_on_arrival = false
 	_arrival_bubble = bubble_text
 	state = State.WALKING
 
 
-func trigger_happy_reaction() -> void:
+func command_come_here(path: Array[Vector3], with_treat: bool = false) -> void:
+	_path = path
+	_path_idx = 0
+	_is_trotting = true
+	_is_called = true
+	_pending_treat_on_arrival = with_treat
+	_arrival_bubble = CALL_ARRIVE_BUBBLES[randi() % CALL_ARRIVE_BUBBLES.size()]
+	state = State.PERKED
+	_happy_phase = 0.0
+	_state_timer = 0.36
+	AudioManager.play_sfx("dog_woof", 0.07)
+	var start_msg := "Leckerli?! Komme schon! ★" if with_treat else CALL_START_BUBBLES[randi() % CALL_START_BUBBLES.size()]
+	reacted.emit(global_position + Vector3(0.0, 0.78, 0.0), start_msg)
+
+
+func trigger_happy_reaction(custom_text: String = "") -> void:
+	_pet_count += 1
 	state = State.HAPPY
 	_happy_phase = 0.0
-	_state_timer = 1.35
+	_state_timer = 1.85
 	AudioManager.play_sfx("dog_woof", 0.08)
-	var txt := HAPPY_BUBBLES[randi() % HAPPY_BUBBLES.size()]
-	reacted.emit(global_position + Vector3(0.0, 0.78, 0.0), txt)
+	var txt := custom_text
+	if txt == "":
+		if _pet_count % 4 == 0:
+			txt = "Bester Gartenfreund! ♥♥"
+		else:
+			txt = PET_BUBBLES[randi() % PET_BUBBLES.size()]
+	reacted.emit(global_position + Vector3(0.0, 0.80, 0.0), txt)
+	hearts_requested.emit(global_position + Vector3(0.0, 0.56, 0.0), 9, false)
+
+
+func give_treat() -> void:
+	state = State.HAPPY
+	_happy_phase = 0.0
+	_state_timer = 2.1
+	AudioManager.play_sfx("dog_woof", 0.10)
+	var txt := TREAT_BUBBLES[randi() % TREAT_BUBBLES.size()]
+	reacted.emit(global_position + Vector3(0.0, 0.82, 0.0), txt)
+	hearts_requested.emit(global_position + Vector3(0.0, 0.58, 0.0), 12, true)
 
 
 func _update_animation(sim_delta: float) -> void:
 	var target_sit := 1.0 if state == State.SITTING else 0.0
 	var target_sniff := 1.0 if state == State.SNIFFING else 0.0
-	_sit_blend = lerpf(_sit_blend, target_sit, clampf(sim_delta * 7.0, 0.0, 1.0))
+	_sit_blend = lerpf(_sit_blend, target_sit, clampf(sim_delta * 7.5, 0.0, 1.0))
 	_sniff_blend = lerpf(_sniff_blend, target_sniff, clampf(sim_delta * 6.5, 0.0, 1.0))
 
 	# Tail wag speed varies by mood
 	var wag_speed := 6.0
 	var wag_amp := 0.35
 	if state == State.HAPPY:
+		wag_speed = 22.0
+		wag_amp = 0.85
+	elif state == State.PERKED:
 		wag_speed = 18.0
 		wag_amp = 0.72
 	elif state == State.WALKING:
-		wag_speed = 11.5 if _is_trotting else 9.0
-		wag_amp = 0.52
+		wag_speed = 13.0 if _is_trotting else 9.0
+		wag_amp = 0.58 if _is_trotting else 0.48
 	elif state == State.SNIFFING:
 		wag_speed = 7.5
 		wag_amp = 0.38
@@ -229,15 +322,18 @@ func _update_animation(sim_delta: float) -> void:
 
 	if _tail_pivot:
 		_tail_pivot.rotation.y = sin(_wag_phase) * wag_amp
-		_tail_pivot.rotation.z = sin(_wag_phase) * wag_amp * 0.25
+		_tail_pivot.rotation.z = sin(_wag_phase) * wag_amp * 0.28
 
 	# Happy hop vertical offset
 	var hop_y := 0.0
 	if state == State.HAPPY:
 		var hop_cycle := fmod(_happy_phase, 1.0)
-		hop_y = sin(hop_cycle * PI) * 0.18
+		hop_y = sin(hop_cycle * PI) * 0.20
+	elif state == State.PERKED:
+		var perk_cycle := clampf(_happy_phase, 0.0, 1.0)
+		hop_y = sin(perk_cycle * PI) * 0.14
 	elif state == State.WALKING:
-		hop_y = absf(sin(_walk_phase)) * (0.045 if _is_trotting else 0.028)
+		hop_y = absf(sin(_walk_phase)) * (0.052 if _is_trotting else 0.028)
 
 	if _model_root:
 		_model_root.position.y = hop_y
@@ -252,7 +348,11 @@ func _update_animation(sim_delta: float) -> void:
 		var head_pitch := lerpf(0.0, 0.26, _sit_blend) + lerpf(0.0, 0.38, _sniff_blend)
 		var head_tilt := 0.0
 		if state == State.HAPPY:
-			head_tilt = sin(_happy_phase * PI * 2.0) * 0.18
+			head_pitch = -0.14 + sin(_happy_phase * PI * 2.0) * 0.08
+			head_tilt = sin(_happy_phase * PI * 2.0) * 0.22
+		elif state == State.PERKED:
+			head_pitch = -0.20
+			head_tilt = 0.16
 		elif state == State.SITTING:
 			head_tilt = sin(_wag_phase * 0.25) * 0.09
 		_head_pivot.rotation.x = head_pitch
@@ -261,7 +361,7 @@ func _update_animation(sim_delta: float) -> void:
 	# Leg animations (gait vs sitting fold)
 	var stride := 0.0
 	if state == State.WALKING:
-		stride = sin(_walk_phase) * (0.58 if _is_trotting else 0.44)
+		stride = sin(_walk_phase) * (0.62 if _is_trotting else 0.44)
 	var sit_back_leg := lerpf(0.0, -1.12, _sit_blend)
 	var sit_front_leg := lerpf(0.0, 0.12, _sit_blend)
 

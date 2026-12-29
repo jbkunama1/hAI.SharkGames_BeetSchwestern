@@ -476,7 +476,7 @@ func _build_processing_tab() -> void:
 		brow.add_theme_constant_override("h_separation", 8)
 		brow.add_theme_constant_override("v_separation", 6)
 		ev.add_child(brow)
-		for st_id in ["gartenkueche", "kraeutertrockner", "saftpresse", "bienenstock", "huehnerstall", "bindetisch", "anzuchtbereich"]:
+		for st_id in ["gartenkueche", "aussenkueche", "kraeutertrockner", "saftpresse", "bienenstock", "huehnerstall", "bindetisch", "anzuchtbereich"]:
 			var odef: Dictionary = GameData.get_object(st_id)
 			var req_l: int = int(odef.get("unlock_level", 1))
 			var unlocked := _sim.is_object_unlocked(st_id)
@@ -589,6 +589,8 @@ func _build_processing_tab() -> void:
 			btn_r.pressed.connect(func() -> void:
 				var res := eco.start_recipe(tk_copy2, rid, _sim.level, _sim.sandbox_mode)
 				if bool(res.get("ok", false)):
+					if str(res.get("station_id", "")) == "aussenkueche" and _sim.has_method("notify_grill_started"):
+						_sim.notify_grill_started(rid)
 					toast_requested.emit("Gestartet: %s" % str(res["recipe_name"]))
 					economy_changed.emit()
 					refresh(_sim)

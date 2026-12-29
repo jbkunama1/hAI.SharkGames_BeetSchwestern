@@ -54,3 +54,16 @@ Die 3D-Gartenszene nutzt eine modulare Stylized-Low-Poly-Render-Pipeline unter `
   4. Fehlt eine Datei, erzeugt `ProceduralModelFactory` automatisch einen weichen Stylized-Low-Poly-Fallback (abgerundete Kanten, Lathe-Töpfe, deformierte Baumkronen).
 - **Qualitätsstufen**: Über das Einstellungsfenster (**Audio** → *Grafikqualität*) lässt sich jederzeit zwischen **Niedrig**, **Mittel**, **Hoch** und **Ultra** wechseln (automatische Erkennung beim Start).
 
+## Mehrspieler Stufe 1 (Asynchron)
+Über den HUD-Button **„Online (O)“** (Taste `O`) lassen sich – sofern ein Garten-Server erreichbar ist – asynchrone Gemeinschaftsfunktionen nutzen. Ohne Server bleibt das gesamte Spiel vollständig offline spielbar (der Online-Button wird dann mit dem Hinweis *„Online-Funktionen sind gerade nicht erreichbar.“* ausgegraut).
+
+- **Dauerhaftes Speichern (`SaveStore`)**: Nutzt automatisch `PillowfortStorage`, wenn das Spiel auf Pillowfort läuft, und speichert im selbst gehosteten Browser-/Desktop-Betrieb dauerhaft unter `user://` (IndexedDB).
+- **Server-Verbindung (`OnlineService`)**: Im Web-Export wird automatisch `<window.location.origin>/api` verwendet; zusätzlich lässt sich im Einstellungsmenü (**Audio** → *Online-Server*) eine eigene **Server-Adresse** eintragen und prüfen.
+- **Gärtnername ohne Konto**: Beim ersten Online-Start wählst du einen Gärtnernamen (3–20 Zeichen, *„Bitte keinen echten Namen verwenden.“*). Es werden keine personenbezogenen Daten erhoben.
+- **Garten veröffentlichen**: Lädt einen schreibgeschützten Schnappschuss (`snapshot_version: 1`) samt Vorschaubild (max. 512×288 PNG) hoch, zeigt deinen 6-stelligen Gartencode (kopierbar) und kann optional automatisch 1× pro Spieltag aktualisiert werden.
+- **Gärten entdecken & besuchen**: Stöbere nach *Neu*, *Beliebt*, *Zufällig*, gib einen *Gartencode* ein oder öffne deine lokal gespeicherten *Favoriten*. Besuchte Gärten öffnen sich schreibgeschützt in einer eigenen 3D-Besuchsszene (`scenes/online/visit_garden.tscn`) mit freier Kamera (Maus, Tastatur & Gamepad) und einem kurzen Kommentar von Flora oder Rosa.
+- **Herzen, Geschenke & Briefkasten**: Vergib 1 Herz pro Garten und Tag, hinterlasse Saatgut/Produkte aus deinem Lager zusammen mit einer von 12 freundlichen Grußnachrichten (`data/online/gift_messages.json`) und hole erhaltene Geschenke im Briefkasten ab.
+- **Bestenliste „Schönste Gärten“**: Wöchentliche Rangliste nach Herzen und Sternen mit hervorgehobenem eigenem Platz.
+- **Vorbereitung für Stufe 2**: Die Schnittstelle `scripts/online/realtime_interface.gd` bereitet spätere WebSocket-Echtzeitbesuche vor (in Stufe 1 inaktiv).
+
+

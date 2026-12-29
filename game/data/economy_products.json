@@ -289,6 +289,46 @@
       "is_processed": true,
       "is_heirloom": true,
       "season_factors": [1.35, 1.00, 0.95, 1.10]
+    },
+    {
+      "id": "gegrilltes_gemuese",
+      "name": "Gegrilltes Gemüse",
+      "category": "Verarbeitet",
+      "base_price": 118,
+      "shelf_life_days": 10,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.05, 1.25, 1.10, 0.95]
+    },
+    {
+      "id": "kraeuterbrot",
+      "name": "Kräuterbrot vom Grill",
+      "category": "Verarbeitet",
+      "base_price": 96,
+      "shelf_life_days": 12,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.05, 1.20, 1.05, 1.05]
+    },
+    {
+      "id": "tomaten_bruschetta",
+      "name": "Tomaten-Bruschetta",
+      "category": "Verarbeitet",
+      "base_price": 132,
+      "shelf_life_days": 8,
+      "is_processed": true,
+      "is_heirloom": false,
+      "season_factors": [1.10, 1.30, 1.05, 0.95]
+    },
+    {
+      "id": "grillspiesse",
+      "name": "Bunte Garten-Grillspieße",
+      "category": "Verarbeitet",
+      "base_price": 168,
+      "shelf_life_days": 10,
+      "is_processed": true,
+      "is_heirloom": true,
+      "season_factors": [1.10, 1.35, 1.15, 0.95]
     }
   ]
 }

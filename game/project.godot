@@ -12,8 +12,10 @@ config/features=PackedStringArray("4.5", "GL Compatibility")
 
 PillowfortGamepad="*res://pillowfort/gamepad.gd"
 PillowfortStorage="*res://pillowfort/storage.gd"
+SaveStore="*res://scripts/save_store.gd"
 GameData="*res://scripts/game_data.gd"
 AudioManager="*res://scripts/audio_manager.gd"
+OnlineService="*res://scripts/online/online_service.gd"
 
 [display]
 

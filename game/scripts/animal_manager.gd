@@ -10,11 +10,13 @@ var dog: Node3D = null
 var birds: Array[Node3D] = []
 var _tree_positions: Array[Vector3] = []
 var _bubbles: Array[Dictionary] = []
+var _heart_tex: Texture2D = null
 
 const DOG_PASSABLE_OBJECTS: Array[String] = ["", "natursteinweg"]
 const DOG_INTEREST_OBJECTS: Array[String] = [
 	"holzbank_kissen", "pavillon", "vogeltraenke", "gartenteich",
-	"hochbeet_holz", "hochbeet_stein", "rosenbogen", "kraeuterspirale"
+	"hochbeet_holz", "hochbeet_stein", "rosenbogen", "kraeuterspirale",
+	"aussenkueche"
 ]
 
 
@@ -22,6 +24,8 @@ func initialize(garden_world: Node3D, garden_sim: GardenSimulation, tree_positio
 	world = garden_world
 	sim = garden_sim
 	_tree_positions = tree_positions.duplicate()
+	if _heart_tex == null:
+		_heart_tex = _create_heart_texture()
 	_clear_animals()
 	_spawn_dog()
 	_spawn_birds()
@@ -53,6 +57,8 @@ func _spawn_dog() -> void:
 	dog.rotation.y = deg_to_rad(35.0)
 	add_child(dog)
 	dog.reacted.connect(_spawn_bubble)
+	if dog.has_signal("hearts_requested"):
+		dog.hearts_requested.connect(_spawn_heart_particles)
 
 
 func _spawn_birds() -> void:
@@ -87,6 +93,9 @@ func step(real_delta: float, time_speed: float) -> void:
 
 	var sim_delta := real_delta * maxf(0.0, time_speed)
 	if sim_delta <= 0.0:
+		# Still let Bello finish petting/calling reactions smoothly when paused
+		if dog and is_instance_valid(dog) and dog.has_method("is_actively_responding") and bool(dog.is_actively_responding()):
+			dog.step(real_delta)
 		return
 
 	if dog and is_instance_valid(dog):
@@ -101,14 +110,18 @@ func on_object_placed(gx: int, gz: int, object_id: String) -> void:
 	if sim == null:
 		return
 
-	# Excited dog trots over to inspect newly placed cozy objects (benches, beds, pavilions, etc.)
+	# Excited dog trots over to inspect newly placed cozy objects (benches, beds, pavilions, outdoor kitchen, etc.)
 	if dog and is_instance_valid(dog) and DOG_INTEREST_OBJECTS.has(object_id):
 		var adj := _find_best_adjacent_walkable(Vector2i(gx, gz))
 		if adj.x >= 0:
 			var from_c := _world_to_coord(dog.position)
 			var path := _bfs_path(from_c, adj)
 			if path.size() > 0:
-				var msg := "Neuer Lieblingsplatz! ♥" if object_id == "holzbank_kissen" else "Oh, was Neues! ♥"
+				var msg := "Oh, was Neues! ♥"
+				if object_id == "holzbank_kissen":
+					msg = "Neuer Lieblingsplatz! ♥"
+				elif object_id == "aussenkueche":
+					msg = "Mmmh, riecht lecker! ♥"
 				dog.command_investigate(path, msg)
 
 	# If a birdbath (Vogeltränke) is placed, invite a bird to fly right over!
@@ -125,6 +138,45 @@ func on_tile_changed(_gx: int, _gz: int) -> void:
 	pass
 
 
+func call_dog_to(target_world_pos: Vector3) -> Dictionary:
+	if dog == null or not is_instance_valid(dog) or sim == null:
+		return {"ok": false}
+	var clamped := Vector3(clampf(target_world_pos.x, -9.0, 9.0), 0.0, clampf(target_world_pos.z, -7.0, 7.0))
+	var goal_c := _find_nearest_walkable_coord(_world_to_coord(clamped))
+	var goal_wp := _coord_to_world(goal_c)
+	var dist := Vector2(dog.position.x - goal_wp.x, dog.position.z - goal_wp.z).length()
+	if dist < 1.35:
+		dog.trigger_happy_reaction("Bin schon da! ♥")
+		return {"ok": true, "already_near": true}
+	var start_c := _world_to_coord(dog.position)
+	if not is_dog_tile_walkable(start_c.x, start_c.y):
+		start_c = _find_nearest_walkable_coord(start_c)
+	var path := _bfs_path(start_c, goal_c)
+	if path.is_empty():
+		dog.trigger_happy_reaction("Wuff! Ich sehe dich! ♥")
+		return {"ok": true, "already_near": true}
+	dog.command_come_here(path, false)
+	return {"ok": true, "already_near": false}
+
+
+func give_dog_treat(target_world_pos: Vector3) -> Dictionary:
+	if dog == null or not is_instance_valid(dog) or sim == null:
+		return {"ok": false}
+	var clamped := Vector3(clampf(target_world_pos.x, -9.0, 9.0), 0.0, clampf(target_world_pos.z, -7.0, 7.0))
+	var dist := Vector2(dog.position.x - clamped.x, dog.position.z - clamped.z).length()
+	if dist > 4.2:
+		var goal_c := _find_nearest_walkable_coord(_world_to_coord(clamped))
+		var start_c := _world_to_coord(dog.position)
+		if not is_dog_tile_walkable(start_c.x, start_c.y):
+			start_c = _find_nearest_walkable_coord(start_c)
+		var path := _bfs_path(start_c, goal_c)
+		if not path.is_empty():
+			dog.command_come_here(path, true)
+			return {"ok": true, "coming": true}
+	dog.give_treat()
+	return {"ok": true, "coming": false}
+
+
 func try_interact_at_screen_pos(screen_pos: Vector2, cam: Camera3D) -> bool:
 	if cam == null:
 		return false
@@ -133,7 +185,7 @@ func try_interact_at_screen_pos(screen_pos: Vector2, cam: Camera3D) -> bool:
 
 	if dog and is_instance_valid(dog):
 		var center := dog.global_position + Vector3(0.0, 0.30, 0.0)
-		if _ray_hits_sphere(ray_orig, ray_dir, center, 0.52):
+		if _ray_hits_sphere(ray_orig, ray_dir, center, 0.56):
 			dog.trigger_happy_reaction()
 			return true
 
@@ -155,8 +207,8 @@ func get_hovered_animal_label(screen_pos: Vector2, cam: Camera3D) -> String:
 
 	if dog and is_instance_valid(dog):
 		var center := dog.global_position + Vector3(0.0, 0.30, 0.0)
-		if _ray_hits_sphere(ray_orig, ray_dir, center, 0.52):
-			return "Gartenhund %s • Klick zum Streicheln" % str(dog.dog_name)
+		if _ray_hits_sphere(ray_orig, ray_dir, center, 0.56):
+			return "Gartenhund %s • Klick zum Streicheln (Taste H = Rufen)" % str(dog.dog_name)
 
 	for b in birds:
 		if is_instance_valid(b):
@@ -435,6 +487,64 @@ func _update_bubbles(real_delta: float) -> void:
 		if age >= life:
 			lbl.queue_free()
 			_bubbles.remove_at(i)
+
+
+func _spawn_heart_particles(world_pos: Vector3, count: int = 8, warm_gold: bool = false) -> void:
+	if _heart_tex == null:
+		_heart_tex = _create_heart_texture()
+	var p := CPUParticles3D.new()
+	p.position = world_pos
+	p.amount = clampi(count, 4, 18)
+	p.one_shot = true
+	p.explosiveness = 0.55
+	p.lifetime = 1.15
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 0.24
+	p.direction = Vector3(0.0, 1.0, 0.0)
+	p.spread = 34.0
+	p.initial_velocity_min = 0.55
+	p.initial_velocity_max = 1.15
+	p.gravity = Vector3(0.0, -0.18, 0.0)
+	p.scale_amount_min = 0.75
+	p.scale_amount_max = 1.25
+
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.22, 0.22)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = _heart_tex
+	mat.albedo_color = Color(1.0, 0.84, 0.52, 0.96) if warm_gold else Color(1.0, 0.54, 0.64, 0.96)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.no_depth_test = true
+	qm.material = mat
+	p.mesh = qm
+
+	add_child(p)
+	p.emitting = true
+	var tw := create_tween()
+	tw.tween_interval(1.35)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(p):
+			p.queue_free()
+	)
+
+
+func _create_heart_texture() -> ImageTexture:
+	var sz := 32
+	var img := Image.create(sz, sz, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y in range(sz):
+		for x in range(sz):
+			# Normalized coords in [-1.25, 1.25], y flipped so heart points down
+			var nx := (float(x) / float(sz - 1) - 0.5) * 2.5
+			var ny := (0.5 - float(y) / float(sz - 1)) * 2.5 + 0.12
+			var v := pow(nx * nx + ny * ny - 0.85, 3.0) - nx * nx * ny * ny * ny
+			if v <= 0.0:
+				var edge := clampf(-v * 2.2, 0.0, 1.0)
+				var col := Color(1.0, 0.96, 0.98, clampf(edge * 1.4, 0.35, 1.0))
+				img.set_pixel(x, y, col)
+	return ImageTexture.create_from_image(img)
 
 
 func _coord_to_world(c: Vector2i) -> Vector3:

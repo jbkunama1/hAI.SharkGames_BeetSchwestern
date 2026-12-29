@@ -31,7 +31,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# Keyboard pan (WASD / Arrow keys)
+	# Keyboard + Hardware Gamepad pan (WASD / Arrow keys / Left Stick)
 	var move_input := Vector2.ZERO
 	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
 		move_input.y -= 1.0
@@ -41,6 +41,12 @@ func _process(delta: float) -> void:
 		move_input.x -= 1.0
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
 		move_input.x += 1.0
+	var joy_x: float = Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
+	var joy_y: float = Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)
+	if absf(joy_x) > 0.22:
+		move_input.x += joy_x
+	if absf(joy_y) > 0.22:
+		move_input.y += joy_y
 
 	if move_input.length_squared() > 0.01:
 		move_input = move_input.normalized()
@@ -51,11 +57,14 @@ func _process(delta: float) -> void:
 		target_pos.x = clampf(target_pos.x, bounds_x.x, bounds_x.y)
 		target_pos.z = clampf(target_pos.z, bounds_z.x, bounds_z.y)
 
-	# Smooth orbit keys Q / E
+	# Smooth orbit keys Q / E + Right Stick X
 	if Input.is_key_pressed(KEY_Q):
 		target_yaw -= 1.45 * delta
 	if Input.is_key_pressed(KEY_E):
 		target_yaw += 1.45 * delta
+	var joy_rx: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
+	if absf(joy_rx) > 0.22:
+		target_yaw += joy_rx * 1.45 * delta
 
 	var lerp_t := clampf(delta * 9.0, 0.0, 1.0)
 	position = position.lerp(target_pos, lerp_t)

@@ -110,7 +110,7 @@ func _update_mute_label() -> void:
 
 
 func _check_existing_save() -> void:
-	var res: Dictionary = await PillowfortStorage.get_value("garden_save_v1", null)
+	var res: Dictionary = await SaveStore.get_value("garden_save_v1", null)
 	if not is_inside_tree():
 		return
 	if bool(res.get("ok", false)) and res.get("data") is Dictionary:

@@ -14,6 +14,11 @@ var _critters_root: Node3D
 var _critters: Array[Dictionary] = []
 var _critter_time: float = 0.0
 var _particles_scale: float = 1.0
+var photo_atmosphere_preset: String = "standard"
+
+
+func set_photo_atmosphere_preset(preset_id: String) -> void:
+	photo_atmosphere_preset = preset_id
 
 
 func setup(pal: PaletteManager, preset: Dictionary) -> void:
@@ -192,15 +197,15 @@ func step(delta: float, sim: GardenSimulation) -> void:
 	var s_idx := sim.get_season_index()
 	var h := sim.day_time
 	var is_rain := (sim.weather == "Regen")
-	var is_night := (h < 5.8 or h > 20.0)
+	var is_night := (h < 5.8 or h > 20.0) or (photo_atmosphere_preset == "sternenklar")
 	var is_day := not is_night
 
 	_rain.emitting = is_rain
 	_rain_splashes.emitting = is_rain
 	_snow.emitting = (s_idx == 3 and not is_rain)
 	_leaves.emitting = (s_idx == 2 and not is_rain)
-	_pollen.emitting = ((s_idx == 0 or s_idx == 1) and is_day and not is_rain)
-	_fireflies.emitting = (is_night and s_idx != 3 and not is_rain)
+	_pollen.emitting = (((s_idx == 0 or s_idx == 1) and is_day) or photo_atmosphere_preset in ["goldene_abendsonne", "morgentau", "pastelltraum"]) and not is_rain
+	_fireflies.emitting = (is_night and (s_idx != 3 or photo_atmosphere_preset == "sternenklar") and not is_rain)
 
 	# Animate butterflies & bees during pleasant daytime weather (not winter or heavy rain)
 	var show_critters := is_day and not is_rain and s_idx != 3

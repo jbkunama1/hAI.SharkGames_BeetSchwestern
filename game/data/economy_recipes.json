@@ -167,6 +167,54 @@
       "unlock_level": 2,
       "xp": 34,
       "description": "Samenfeste Raritäten-Tütchen mit Seltenheitsbonus."
+    },
+    {
+      "id": "rec_gegrilltes_gemuese",
+      "name": "Gegrilltes Gemüse zubereiten",
+      "station_id": "aussenkueche",
+      "inputs": { "tomate": 1, "rosmarin": 1 },
+      "output_product_id": "gegrilltes_gemuese",
+      "output_qty": 1,
+      "duration_hours": 4.0,
+      "unlock_level": 1,
+      "xp": 30,
+      "description": "Aromatisch über Holzkohle geröstete Tomaten mit duftendem Rosmarin."
+    },
+    {
+      "id": "rec_kraeuterbrot",
+      "name": "Kräuterbrot rösten",
+      "station_id": "aussenkueche",
+      "inputs": { "basilikum": 1, "thymian": 1 },
+      "output_product_id": "kraeuterbrot",
+      "output_qty": 2,
+      "duration_hours": 3.5,
+      "unlock_level": 1,
+      "xp": 26,
+      "description": "Knuspriges Landbrot mit frischer Gartenkräuter-Butter direkt vom Rost."
+    },
+    {
+      "id": "rec_tomaten_bruschetta",
+      "name": "Tomaten-Bruschetta grillen",
+      "station_id": "aussenkueche",
+      "inputs": { "tomate": 1, "basilikum": 1 },
+      "output_product_id": "tomaten_bruschetta",
+      "output_qty": 2,
+      "duration_hours": 3.5,
+      "unlock_level": 1,
+      "xp": 32,
+      "description": "Geröstetes Brot belegt mit sonnengereiften Tomaten und frischem Basilikum."
+    },
+    {
+      "id": "rec_grillspiesse",
+      "name": "Garten-Grillspieße brutzeln",
+      "station_id": "aussenkueche",
+      "inputs": { "tomate": 1, "kuerbis": 1, "salbei": 1 },
+      "output_product_id": "grillspiesse",
+      "output_qty": 2,
+      "duration_hours": 5.0,
+      "unlock_level": 2,
+      "xp": 44,
+      "description": "Herzhafte Gemüsespieße mit Kürbis, Tomate und Salbei – der Hit am Gartentisch!"
     }
   ]
 }

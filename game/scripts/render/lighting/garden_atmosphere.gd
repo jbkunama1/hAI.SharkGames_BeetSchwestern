@@ -14,6 +14,23 @@ var _glow_sprite_tex: Texture2D
 var _max_point_lights: int = 5
 var _last_sky_col: Color = Color(0.75, 0.86, 0.94)
 
+# Photo Mode atmospheric lighting overrides
+var photo_lighting_preset: String = "standard" # "standard", "goldene_abendsonne", "morgentau", "sternenklar", "pastelltraum"
+var photo_mist_enabled: bool = false
+
+
+func set_photo_lighting_preset(preset_id: String) -> void:
+	photo_lighting_preset = preset_id
+
+
+func set_photo_mist_enabled(enabled: bool) -> void:
+	photo_mist_enabled = enabled
+
+
+func reset_photo_atmosphere() -> void:
+	photo_lighting_preset = "standard"
+	photo_mist_enabled = false
+
 
 func setup(pal: PaletteManager, env_node: WorldEnvironment, light_node: DirectionalLight3D, preset: Dictionary) -> void:
 	palette = pal
@@ -153,52 +170,137 @@ func update_atmosphere(sim: GardenSimulation, tile_light_nodes: Dictionary) -> C
 	elif sim.weather == "Hitzewelle":
 		cur_hor = cur_hor.lerp(Color(0.98, 0.87, 0.68), 0.28)
 
+	var amb_day := palette.get_season_color(s_idx, "ambient_day")
+	var amb_night := palette.get_season_color(s_idx, "ambient_night")
+	var amb_col := amb_night.lerp(amb_day, daylight)
+	var amb_energy := lerpf(0.24, 0.42, daylight)
+
+	var fog_base := palette.get_season_color(s_idx, "fog_color")
+	var fog_col := fog_base.lerp(cur_hor, 0.60)
+	var fog_begin := 28.0
+	var fog_end := 96.0
+	var fog_dens := 0.52 if sim.weather == "Regen" else 0.34
+	var fog_sky := 0.25
+
+	var cloud_col := palette.get_season_color(s_idx, "cloud_color")
+	cloud_col = cloud_col.lerp(Color(0.34, 0.40, 0.56), (1.0 - daylight) * 0.72)
+	if golden_t > 0.01:
+		cloud_col = cloud_col.lerp(Color(0.99, 0.80, 0.66), golden_t * 0.55)
+	if sim.weather == "Regen":
+		cloud_col = cloud_col.lerp(Color(0.64, 0.68, 0.72), 0.55)
+
+	var is_night := daylight < 0.06
+	var sun_rot := Vector3(-42.0, 28.0, 0.0) if is_night else Vector3(lerpf(-16.0, -56.0, daylight), lerpf(-62.0, 62.0, clampf((h - 6.0) / 14.0, 0.0, 1.0)), 0.0)
+	var sun_col := palette.get_season_color(s_idx, "moon_night") if is_night else palette.get_season_color(s_idx, "sun_day")
+	if not is_night and golden_t > 0.01:
+		sun_col = sun_col.lerp(palette.get_season_color(s_idx, "sun_golden"), golden_t * 0.72)
+	var rain_dim := 0.62 if sim.weather == "Regen" else 1.0
+	var sun_energy := (0.24 * (0.7 if sim.weather == "Regen" else 1.0)) if is_night else (lerpf(0.24, 0.92, daylight) * rain_dim)
+	var night_glow := clampf((0.46 - daylight) * 2.5, 0.0, 1.0)
+	var gnd_bottom := sky_gnd.lerp(Color(0.12, 0.15, 0.22), 1.0 - daylight)
+
+	# Photo Mode Atmospheric Lighting Presets
+	match photo_lighting_preset:
+		"goldene_abendsonne":
+			cur_top = Color(0.56, 0.46, 0.64)
+			cur_hor = Color(1.0, 0.72, 0.45)
+			gnd_bottom = Color(0.58, 0.44, 0.34)
+			amb_col = Color(1.0, 0.82, 0.66)
+			amb_energy = 0.44
+			sun_rot = Vector3(-15.0, 56.0, 0.0)
+			sun_col = Color(1.0, 0.70, 0.38)
+			sun_energy = 1.08
+			cloud_col = Color(1.0, 0.80, 0.60)
+			fog_col = Color(0.99, 0.78, 0.56)
+			fog_begin = 20.0
+			fog_end = 68.0
+			fog_dens = 0.44
+			fog_sky = 0.35
+			night_glow = 0.55
+		"morgentau":
+			cur_top = Color(0.60, 0.80, 0.94)
+			cur_hor = Color(0.96, 0.91, 0.88)
+			gnd_bottom = Color(0.64, 0.74, 0.68)
+			amb_col = Color(0.90, 0.95, 0.98)
+			amb_energy = 0.46
+			sun_rot = Vector3(-20.0, -54.0, 0.0)
+			sun_col = Color(1.0, 0.92, 0.78)
+			sun_energy = 0.88
+			cloud_col = Color(0.99, 0.96, 0.94)
+			fog_col = Color(0.92, 0.95, 0.96)
+			fog_begin = 14.0
+			fog_end = 52.0
+			fog_dens = 0.48
+			fog_sky = 0.42
+			night_glow = 0.12
+		"sternenklar":
+			cur_top = Color(0.06, 0.09, 0.22)
+			cur_hor = Color(0.16, 0.23, 0.42)
+			gnd_bottom = Color(0.08, 0.11, 0.18)
+			amb_col = Color(0.46, 0.58, 0.82)
+			amb_energy = 0.28
+			sun_rot = Vector3(-38.0, 32.0, 0.0)
+			sun_col = Color(0.68, 0.80, 1.0)
+			sun_energy = 0.36
+			cloud_col = Color(0.24, 0.30, 0.46)
+			fog_col = Color(0.18, 0.25, 0.42)
+			fog_begin = 22.0
+			fog_end = 74.0
+			fog_dens = 0.42
+			fog_sky = 0.30
+			night_glow = 1.0
+		"pastelltraum":
+			cur_top = Color(0.76, 0.78, 0.95)
+			cur_hor = Color(0.99, 0.86, 0.88)
+			gnd_bottom = Color(0.76, 0.78, 0.72)
+			amb_col = Color(0.98, 0.90, 0.92)
+			amb_energy = 0.46
+			sun_rot = Vector3(-34.0, 22.0, 0.0)
+			sun_col = Color(1.0, 0.91, 0.86)
+			sun_energy = 0.94
+			cloud_col = Color(1.0, 0.92, 0.94)
+			fog_col = Color(0.98, 0.90, 0.92)
+			fog_begin = 18.0
+			fog_end = 64.0
+			fog_dens = 0.42
+			fog_sky = 0.34
+			night_glow = 0.25
+
+	# Photo Mode "Leichter Nebel" toggleable atmospheric mist overlay
+	if photo_mist_enabled:
+		fog_begin = 8.5
+		fog_end = 36.0
+		fog_dens = 0.70
+		fog_sky = 0.58
+		fog_col = fog_col.lerp(Color(0.95, 0.96, 0.97) if photo_lighting_preset != "sternenklar" else Color(0.32, 0.42, 0.62), 0.38)
+
 	if _sky_mat:
 		_sky_mat.sky_top_color = cur_top
 		_sky_mat.sky_horizon_color = cur_hor
-		_sky_mat.ground_bottom_color = sky_gnd.lerp(Color(0.12, 0.15, 0.22), 1.0 - daylight)
+		_sky_mat.ground_bottom_color = gnd_bottom
 		_sky_mat.ground_horizon_color = cur_hor.lerp(sky_gnd, 0.45)
 
 	if world_env and world_env.environment:
 		var env := world_env.environment
-		var amb_day := palette.get_season_color(s_idx, "ambient_day")
-		var amb_night := palette.get_season_color(s_idx, "ambient_night")
-		env.ambient_light_color = amb_night.lerp(amb_day, daylight)
-		env.ambient_light_energy = lerpf(0.24, 0.42, daylight)
-		var fog_base := palette.get_season_color(s_idx, "fog_color")
-		env.fog_light_color = fog_base.lerp(cur_hor, 0.60)
-		env.fog_density = 0.52 if sim.weather == "Regen" else 0.34
+		env.ambient_light_color = amb_col
+		env.ambient_light_energy = amb_energy
+		env.fog_enabled = true
+		env.fog_depth_begin = fog_begin
+		env.fog_depth_end = fog_end
+		env.fog_light_color = fog_col
+		env.fog_density = fog_dens
+		env.fog_sky_affect = fog_sky
 
 	if _cloud_mat:
-		var c_col := palette.get_season_color(s_idx, "cloud_color")
-		c_col = c_col.lerp(Color(0.34, 0.40, 0.56), (1.0 - daylight) * 0.72)
-		if golden_t > 0.01:
-			c_col = c_col.lerp(Color(0.99, 0.80, 0.66), golden_t * 0.55)
-		if sim.weather == "Regen":
-			c_col = c_col.lerp(Color(0.64, 0.68, 0.72), 0.55)
-		c_col.a = 0.86
-		_cloud_mat.albedo_color = c_col
+		cloud_col.a = 0.86
+		_cloud_mat.albedo_color = cloud_col
 
-	# Dynamic sun (day) & gentle moon (night)
 	if sun_light:
-		var is_night := daylight < 0.06
-		if is_night:
-			sun_light.rotation_degrees = Vector3(-42.0, 28.0, 0.0)
-			sun_light.light_color = palette.get_season_color(s_idx, "moon_night")
-			sun_light.light_energy = 0.24 * (0.7 if sim.weather == "Regen" else 1.0)
-		else:
-			var sun_pitch := lerpf(-16.0, -56.0, daylight)
-			var sun_yaw := lerpf(-62.0, 62.0, clampf((h - 6.0) / 14.0, 0.0, 1.0))
-			sun_light.rotation_degrees = Vector3(sun_pitch, sun_yaw, 0.0)
-			var sun_col := palette.get_season_color(s_idx, "sun_day")
-			if golden_t > 0.01:
-				sun_col = sun_col.lerp(palette.get_season_color(s_idx, "sun_golden"), golden_t * 0.72)
-			sun_light.light_color = sun_col
-			var rain_dim := 0.62 if sim.weather == "Regen" else 1.0
-			sun_light.light_energy = lerpf(0.24, 0.92, daylight) * rain_dim
+		sun_light.rotation_degrees = sun_rot
+		sun_light.light_color = sun_col
+		sun_light.light_energy = sun_energy
 
 	# Update pooled lantern point lights + fake-glow sprites at dusk/night
-	var night_glow := clampf((0.46 - daylight) * 2.5, 0.0, 1.0)
 	var active_lights := 0
 	for k in tile_light_nodes.keys():
 		var holder: Node = tile_light_nodes[k]

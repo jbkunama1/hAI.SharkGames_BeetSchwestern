@@ -8,6 +8,9 @@ var _val_labels: Dictionary = {}
 var _btn_mute: Button
 var _btn_quiet: Button
 var _gfx_btns: Dictionary = {}
+var _server_input: LineEdit
+var _lbl_online_status: Label
+var _btn_server_check: Button
 
 
 func _ready() -> void:
@@ -16,11 +19,12 @@ func _ready() -> void:
 	visible = false
 	_build_ui()
 	AudioManager.settings_changed.connect(_sync_from_manager)
+	OnlineService.online_status_changed.connect(func(_ok: bool) -> void: _sync_online_status())
 
 
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
-	_panel.custom_minimum_size = Vector2(520, 460)
+	_panel.custom_minimum_size = Vector2(540, 560)
 	_panel.add_theme_stylebox_override("panel", GameData.make_glass_style(Color(0.99, 0.97, 0.93, 0.97), Color(0.64, 0.78, 0.60, 1.0), 20, 3, 20, 16))
 	add_child(_panel)
 
@@ -145,6 +149,49 @@ func _build_ui() -> void:
 		gfx_row.add_child(tb)
 		_gfx_btns[tier_key] = tb
 
+	# Online server settings row (Server-Adresse gespeichert über SaveStore unter "online_settings")
+	var online_sep := HSeparator.new()
+	vbox.add_child(online_sep)
+
+	var online_row := HBoxContainer.new()
+	online_row.add_theme_constant_override("separation", 8)
+	vbox.add_child(online_row)
+
+	var srv_lbl := Label.new()
+	srv_lbl.text = "Server-Adresse"
+	srv_lbl.custom_minimum_size = Vector2(120, 0)
+	srv_lbl.add_theme_font_size_override("font_size", 14)
+	online_row.add_child(srv_lbl)
+
+	_server_input = LineEdit.new()
+	var web_default: String = OnlineService.get_web_default_api_base()
+	_server_input.placeholder_text = web_default if web_default != "" else "https://beispiel.de/api"
+	_server_input.text = OnlineService.custom_server_url
+	_server_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_server_input.custom_minimum_size = Vector2(0, 32)
+	online_row.add_child(_server_input)
+
+	_btn_server_check = Button.new()
+	_btn_server_check.text = "Prüfen"
+	_btn_server_check.focus_mode = Control.FOCUS_NONE
+	_btn_server_check.custom_minimum_size = Vector2(82, 32)
+	_btn_server_check.pressed.connect(func() -> void:
+		AudioManager.play_sfx("click")
+		_btn_server_check.disabled = true
+		_lbl_online_status.text = "Prüfe Server-Verbindung …"
+		_lbl_online_status.add_theme_color_override("font_color", Color(0.32, 0.42, 0.34))
+		await OnlineService.set_server_url_and_check(_server_input.text)
+		if is_instance_valid(_btn_server_check):
+			_btn_server_check.disabled = false
+		_sync_online_status()
+	)
+	online_row.add_child(_btn_server_check)
+
+	_lbl_online_status = Label.new()
+	_lbl_online_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_lbl_online_status.add_theme_font_size_override("font_size", 12)
+	vbox.add_child(_lbl_online_status)
+
 	var hint := Label.new()
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.add_theme_font_size_override("font_size", 12)
@@ -153,15 +200,31 @@ func _build_ui() -> void:
 	vbox.add_child(hint)
 
 	_sync_from_manager()
+	_sync_online_status()
 
 
 func toggle_modal() -> void:
 	visible = not visible
 	if visible:
 		_sync_from_manager()
+		_sync_online_status()
 		AudioManager.play_sfx("menu_open")
 	else:
 		AudioManager.play_sfx("menu_close")
+
+
+func _sync_online_status() -> void:
+	if _server_input and not _server_input.has_focus():
+		_server_input.text = OnlineService.custom_server_url
+	if _lbl_online_status == null:
+		return
+	if OnlineService.is_online:
+		var ver: String = (" (v%s)" % OnlineService.server_version) if OnlineService.server_version != "" else ""
+		_lbl_online_status.text = "Online-Status: Verbunden%s" % ver
+		_lbl_online_status.add_theme_color_override("font_color", Color(0.22, 0.50, 0.28))
+	else:
+		_lbl_online_status.text = "Online-Status: " + OnlineService.OFFLINE_HINT
+		_lbl_online_status.add_theme_color_override("font_color", Color(0.56, 0.36, 0.28))
 
 
 func _sync_from_manager() -> void:
